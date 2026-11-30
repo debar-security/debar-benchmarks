@@ -137,6 +137,7 @@ def assemble(out, shard_files):
         **provenance,
         "corpus_commit": os.environ.get("CORPUS_COMMIT") or None,
         "corpus_sha256sums_sha256": os.environ.get("CORPUS_SHA256SUMS_SHA256") or None,
+        "corpus_fetcher_commit": (os.environ.get("CORPUS_FETCHER_COMMIT") or None) if os.environ.get("CORPUS_COMMIT") else None,
         "repositories": repositories(),
         "architectures": [
             {

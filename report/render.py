@@ -150,6 +150,9 @@ def corpus_link(record):
     text = f"[debar-speed-corpus {version}]({CORPUS}/releases/tag/{version}) ([source at {short(pinned) if pinned else version}]({tree}), [SHA256SUMS]({sums})"
     if record.get("corpus_sha256sums_sha256"):
         text += f", sha256 `{record['corpus_sha256sums_sha256']}`"
+    fetcher = record.get("corpus_fetcher_commit")
+    if fetcher:
+        text += f", fetched with [`corpus.py` at {short(fetcher)}]({CORPUS}/blob/{fetcher}/corpus.py)"
     return text + ")"
 
 

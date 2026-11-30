@@ -55,7 +55,8 @@ if [ "$corpus" = synthetic ]; then
     corpus_directory="$work/debar/synthetic-corpus/slices"
 else
     kinds_source="$work/race/race/kinds-corpus.tsv"
-    checkout "$(recorded repositories.corpus)" "$(recorded corpus_commit)" "$work/speed-corpus"
+    fetcher_commit="$(recorded corpus_fetcher_commit 2> /dev/null || true)"
+    checkout "$(recorded repositories.corpus)" "${fetcher_commit:-$(recorded corpus_commit)}" "$work/speed-corpus"
     corpus_directory="$work/corpus-files"
 fi
 

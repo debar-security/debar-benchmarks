@@ -49,6 +49,7 @@ concurrency:
 
 env:
   CORPUS: v1
+  CORPUS_FETCHER_COMMIT: 0d80dcc33b10a9ce6ed8ee6d3a4ac54ea65d6ccc
 
 jobs:
   plan:
@@ -152,8 +153,9 @@ jobs:
       - name: Fetch the corpus release
         if: env.CORPUS != 'synthetic'
         run: |
-          git clone --quiet --branch "$CORPUS" --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus.git" speed-corpus
-          echo "CORPUS_COMMIT=$(git -C speed-corpus rev-parse HEAD)" >> "$GITHUB_ENV"
+          git clone --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus.git" speed-corpus
+          echo "CORPUS_COMMIT=$(git -C speed-corpus rev-parse "$CORPUS^{commit}")" >> "$GITHUB_ENV"
+          git -C speed-corpus checkout --quiet --detach "$CORPUS_FETCHER_COMMIT"
           curl --fail --location --silent --show-error --retry 3 --output SHA256SUMS \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus/releases/download/$CORPUS/SHA256SUMS"
           echo "CORPUS_SHA256SUMS_SHA256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_ENV"
@@ -189,6 +191,7 @@ jobs:
             echo "CORPUS=$CORPUS"
             echo "CORPUS_COMMIT=${CORPUS_COMMIT:-}"
             echo "CORPUS_SHA256SUMS_SHA256=${CORPUS_SHA256SUMS_SHA256:-}"
+            echo "CORPUS_FETCHER_COMMIT=$CORPUS_FETCHER_COMMIT"
           } > race-output/corpus.env
           cat race-output/machine.txt race-output/files.tsv race-output/detections.txt
       - name: Keep the race's output
@@ -221,7 +224,7 @@ jobs:
         run: |
           # shellcheck disable=SC1091
           . race-output/race-ubuntu-24.04-shard-1/corpus.env
-          export CORPUS CORPUS_COMMIT CORPUS_SHA256SUMS_SHA256
+          export CORPUS CORPUS_COMMIT CORPUS_SHA256SUMS_SHA256 CORPUS_FETCHER_COMMIT
           RUN_DATE="$(date -u +%Y-%m-%d)"
           export RUN_DATE
           export RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
