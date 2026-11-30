@@ -61,7 +61,31 @@ jobs:
     outputs:
       corpus: ${{ steps.corpus.outputs.corpus }}
       shards: ${{ steps.shards.outputs.shards }}
+      debar-commit: ${{ steps.commits.outputs.debar }}
+      harness-commit: ${{ steps.commits.outputs.harness }}
     steps:
+      - name: Fix the commits every shard races, so a rerun races the same ones
+        id: commits
+        run: |
+          commit_of() {
+            local repository="$1" ref="$2" commit
+            if printf '%s' "$ref" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "$ref"
+              return
+            fi
+            commit="$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/$repository.git" \
+              "refs/heads/$ref" "refs/tags/$ref^{}" "refs/tags/$ref" | head -n1 | cut -f1)"
+            if [ -z "$commit" ]; then
+              echo "$repository has no branch or tag $ref; give a full commit" >&2
+              exit 1
+            fi
+            echo "$commit"
+          }
+          echo "debar=$(commit_of debar "${DEBAR_REF:-main}")" >> "$GITHUB_OUTPUT"
+          echo "harness=$(commit_of debar-clamav-harness "${HARNESS_REF:-main}")" >> "$GITHUB_OUTPUT"
+        env:
+          DEBAR_REF: ${{ inputs.debar-ref }}
+          HARNESS_REF: ${{ inputs.harness-ref }}
       - name: Check out the race
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -113,14 +137,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/debar-clamav-harness
-          ref: ${{ inputs.harness-ref || 'main' }}
+          ref: ${{ needs.plan.outputs.harness-commit }}
           path: harness
           persist-credentials: false
       - name: Check out Debar
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/debar
-          ref: ${{ inputs.debar-ref || 'main' }}
+          ref: ${{ needs.plan.outputs.debar-commit }}
           path: debar
           persist-credentials: false
       - name: Write the shard's kinds
