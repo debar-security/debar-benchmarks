@@ -219,9 +219,12 @@ def times(value):
 
 def machine_line(architecture):
     machine = architecture["machine"]
+    cores = machine.get("cores per socket", "not reported")
+    layout = (
+        f" ({cores} cores × {machine['threads per core']} threads per core)" if cores != "not reported" else ""
+    )
     return (
-        f"{machine['processor']}, {machine['processors']} processors "
-        f"({machine['cores per socket']} cores × {machine['threads per core']} threads per core), "
+        f"{machine['processor']}, {machine['processors']} processors{layout}, "
         f"{machine['memory']}, {virtual_machine(machine)}, "
         f"GitHub runner {machine['runner image']}"
     )

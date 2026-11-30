@@ -94,7 +94,7 @@ debar measure-scan --image IMAGE FOLDER ...
 #   Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE no ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000
 clamdscan --multiscan --no-summary FARM
 # Debar, 4 threads
-debar measure-scan --threads 4 --image IMAGE FARM
+debar measure-scan --image IMAGE --threads 4 FARM
 ```
 
 ### Numbers
@@ -461,6 +461,42 @@ Median start and database load, over an empty folder, subtracted from every roun
 
 </details>
 
+## Reproduce a comparison
+
+- Race code: [debar-benchmarks](https://github.com/debar-security/debar-benchmarks) at [dce95c4](https://github.com/debar-security/debar-benchmarks/tree/dce95c4ff3af5a81fac1be625ce6fb33a75aac78)
+- Debar: [debar](https://github.com/debar-security/debar) at [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e), built in [`ghcr.io/mkhanal/debar-toolchain@sha256:66314abde77154874b737df7275bd98d335310ff924edd40d3129a881af3f243`](https://github.com/users/mkhanal/packages/container/package/debar-toolchain)
+- ClamAV and its databases: [`ghcr.io/mkhanal/debar-clamav-observer@sha256:5f3e8f94c79e014d25d92c33a4782d87551de84a46f0dbe5be1106f54921b829`](https://github.com/users/mkhanal/packages/container/package/debar-clamav-observer), from [debar-clamav-harness](https://github.com/debar-security/debar-clamav-harness) at [90a5ffe](https://github.com/debar-security/debar-clamav-harness/tree/90a5ffe8d6c1519dd8a59728e958712888d933e8), which also holds the positive control
+- Corpus: synthetic slices written by Debar's `acceptance` crate at the Debar commit (the [debar-speed-corpus](https://github.com/debar-security/debar-speed-corpus) corpus replaces them)
+- Results file: [`results/2026-11-30-46351687496.json`](results/2026-11-30-46351687496.json), run [46351687496](https://github.com/debar-security/debar-benchmarks/actions/runs/46351687496)
+
+Locally, with git, Python 3 and Docker (the corpus needs Python 3.12):
+
+```sh
+git clone https://github.com/debar-security/debar-benchmarks.git && cd debar-benchmarks
+race/reproduce results/2026-11-30-46351687496.json ../reproduce-work
+```
+
+A quick check on a subset: `KINDS=text,pdf ROUNDS=1 SCAN_SECONDS=2 THREADS=0 race/reproduce results/2026-11-30-46351687496.json ../reproduce-work`.
+
+On GitHub's runners, from a fork of this repository:
+
+```sh
+gh workflow run reproduce.yml -R YOUR_ACCOUNT/debar-benchmarks -f results-file=results/2026-11-30-46351687496.json -f runner=ubuntu-24.04
+gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks -f debar-ref=11ea816b352f0e83f97097b5cc5f378c6b891d9e \
+  -f harness-ref=90a5ffe8d6c1519dd8a59728e958712888d933e8 -f corpus=synthetic -f publish=false
+```
+
+`race/reproduce` reads every commit, digest and the corpus from the results file, then:
+
+1. clones the race code, Debar and the harness at the recorded commits;
+2. builds Debar's `debar` and `debar-compiler` in the recorded toolchain image (`./in-toolchain cargo build --release --locked`);
+3. writes the corpus: the synthetic slices with Debar's `acceptance` crate, or the recorded debar-speed-corpus release, fetched and checked file by file against its manifests and `SHA256SUMS`;
+4. builds the positive control with the harness's fixture scripts;
+5. runs `race/race`, which starts the recorded observer image with no network and both scanners inside, checks the detections are identical and times the interleaved rounds;
+6. writes the machine record and every timing to `WORK_DIRECTORY/output`, and prints its ratios beside the published ones for the same architecture.
+
+`OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on.
+
 ## Method
 
 Written for a sceptic. Everything here is in [`race/`](race) and [the workflow](.github/workflows/speed-race.yml); the results file of each run holds every raw timing.
@@ -511,17 +547,6 @@ These are turned off in ClamAV for the race, and are what a user of ClamAV gets 
 - ClamAV's archive, document and mail parsers that Debar does not have, turned off by the switch file. Debar's roadmap lists as not yet built: xz, 7z, RAR, CAB, CPIO and other archives; OLE2 macro readers, the XLM listing and decryption; PDF decryption; normalised scripts and `data:` URIs in web pages.
 
 Debar's own roadmap says what each piece is waiting on.
-
-### Rerun it
-
-In a fork of this repository, one command:
-
-```sh
-gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks \
-  -f debar-ref=DEBAR_COMMIT -f harness-ref=HARNESS_COMMIT -f corpus=CORPUS
-```
-
-with the Debar commit, harness commit and corpus of the run you are checking, from its provenance table, and your fork checked out at that run's race commit. The run writes a results file like the one here, from the same images and files.
 
 ## Market alternatives
 

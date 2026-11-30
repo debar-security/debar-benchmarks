@@ -46,7 +46,7 @@ Intel(R) Xeon(R) 6975P-C, 4 processors (2 cores × 2 threads per core), 15.3 GiB
 
 ### arm64 (aarch64): one thread
 
-Neoverse-N2, 4 processors (not reported cores × 1 threads per core), 15.6 GiB, virtual machine (hypervisor not reported), GitHub runner ubuntu24-arm64 20261122.193.1.
+Neoverse-N2, 4 processors, 15.6 GiB, virtual machine (hypervisor not reported), GitHub runner ubuntu24-arm64 20261122.193.1.
 
 ![Throughput per kind on arm64 (aarch64), ClamAV clamscan and Debar, one thread](charts/aarch64.svg)
 
@@ -71,6 +71,35 @@ Neoverse-N2, 4 processors (not reported cores × 1 threads per core), 15.6 GiB, 
 | pdf | 1.14 (1.12–1.17) | 80.4 (79.6–82.3) | **70×** (70×–72×) |
 | ole2 | 24.6 (23.8–26.0) | 460 (448–476) | **19×** (18×–19×) |
 | tar | 2.21 (1.99–2.28) | 108 (103–113) | **51×** (49×–52×) |
+
+## Reproduce a comparison
+
+Every input of the results above is pinned:
+
+- Race code: [debar-benchmarks](https://github.com/debar-security/debar-benchmarks) at [dce95c4](https://github.com/debar-security/debar-benchmarks/tree/dce95c4ff3af5a81fac1be625ce6fb33a75aac78)
+- Debar: [debar](https://github.com/debar-security/debar) at [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e), built in [`ghcr.io/mkhanal/debar-toolchain@sha256:66314abde77154874b737df7275bd98d335310ff924edd40d3129a881af3f243`](https://github.com/users/mkhanal/packages/container/package/debar-toolchain)
+- ClamAV and its databases: [`ghcr.io/mkhanal/debar-clamav-observer@sha256:5f3e8f94c79e014d25d92c33a4782d87551de84a46f0dbe5be1106f54921b829`](https://github.com/users/mkhanal/packages/container/package/debar-clamav-observer), from [debar-clamav-harness](https://github.com/debar-security/debar-clamav-harness) at [90a5ffe](https://github.com/debar-security/debar-clamav-harness/tree/90a5ffe8d6c1519dd8a59728e958712888d933e8), which also holds the positive control
+- Corpus: synthetic slices written by Debar's `acceptance` crate at the Debar commit (the [debar-speed-corpus](https://github.com/debar-security/debar-speed-corpus) corpus replaces them)
+- Results file: [`results/2026-11-30-46351687496.json`](results/2026-11-30-46351687496.json), run [46351687496](https://github.com/debar-security/debar-benchmarks/actions/runs/46351687496)
+
+Locally, with git, Python 3 and Docker (the corpus needs Python 3.12):
+
+```sh
+git clone https://github.com/debar-security/debar-benchmarks.git && cd debar-benchmarks
+race/reproduce results/2026-11-30-46351687496.json ../reproduce-work
+```
+
+A quick check on a subset: `KINDS=text,pdf ROUNDS=1 SCAN_SECONDS=2 THREADS=0 race/reproduce results/2026-11-30-46351687496.json ../reproduce-work`.
+
+On GitHub's runners, from a fork of this repository:
+
+```sh
+gh workflow run reproduce.yml -R YOUR_ACCOUNT/debar-benchmarks -f results-file=results/2026-11-30-46351687496.json -f runner=ubuntu-24.04
+gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks -f debar-ref=11ea816b352f0e83f97097b5cc5f378c6b891d9e \
+  -f harness-ref=90a5ffe8d6c1519dd8a59728e958712888d933e8 -f corpus=synthetic -f publish=false
+```
+
+What the script does, step by step: [PERFORMANCE.md](PERFORMANCE.md#reproduce-a-comparison).
 
 ## Other scanners
 
