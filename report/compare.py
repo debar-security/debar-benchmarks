@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from render import figures, mib, times  # noqa: E402
+from render import figures, mib, shards_of, verdict  # noqa: E402
 
 
 def main():
@@ -18,8 +18,13 @@ def main():
     published = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     reproduced = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     same = [a for a in published["architectures"] if a["architecture"] == reproduced["architecture"]]
-    print(f"Reproduced on {reproduced['machine']['processor']} ({reproduced['architecture']}), "
-          f"published on {same[0]['machine']['processor'] if same else 'no machine of this architecture'}.")
+    published_machines = sorted(
+        {shard["machine"]["processor"] for architecture in same for shard in shards_of(architecture)}
+    )
+    print(
+        f"Reproduced on {reproduced['machine']['processor']} ({reproduced['architecture']}), published on "
+        f"{', '.join(published_machines) if published_machines else 'no machine of this architecture'}."
+    )
     for threaded in (False, True):
         mine = figures(reproduced, threaded)
         if not mine:
@@ -30,9 +35,9 @@ def main():
         print("| Kind | ClamAV MiB/s | Debar MiB/s | Reproduced ratio | Published ratio |")
         print("| --- | ---: | ---: | ---: | ---: |")
         for row in mine:
-            published_ratio = times(theirs[row["kind"]]["ratio"]["median"]) if row["kind"] in theirs else "not published"
+            published_ratio = verdict(theirs[row["kind"]]["ratio"]["median"]) if row["kind"] in theirs else "not published"
             print(f"| {row['kind']} | {mib(row['reference']['median'])} | {mib(row['debar']['median'])} "
-                  f"| {times(row['ratio']['median'])} | {published_ratio} |")
+                  f"| {verdict(row['ratio']['median'])} | {published_ratio} |")
 
 
 if __name__ == "__main__":

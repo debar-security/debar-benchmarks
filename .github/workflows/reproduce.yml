@@ -43,6 +43,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Rerun the result as race/reproduce does on any machine
+        shell: bash
         run: race/reproduce "$RESULTS_FILE" "$RUNNER_TEMP/reproduce" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           RESULTS_FILE: ${{ inputs.results-file }}
