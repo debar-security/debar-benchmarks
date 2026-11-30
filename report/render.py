@@ -90,8 +90,7 @@ def corpus_link(record):
 def manifest_link(record, kind):
     if is_synthetic(record):
         return "generated, no manifest"
-    pinned = record.get("corpus_commit") or record["corpus"]
-    return f"[manifest]({CORPUS}/blob/{pinned}/manifests/{kind}.tsv)"
+    return f"[{kind}.tsv]({CORPUS}/releases/download/{record['corpus']}/{kind}.tsv)"
 
 
 def short(sha):
