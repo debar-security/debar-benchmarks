@@ -5,3 +5,4 @@ binary	random bytes, which both scanners type as UTF-16BE text, not as binary da
 pdf	PDF documents	synthetic, written by Debar's acceptance crate	1
 ole2	OLE2 containers in which neither scanner reaches a stream: typing and the container header only	synthetic, written by Debar's acceptance crate	1
 tar	tar archives	synthetic, written by Debar's acceptance crate	1
+bzip2	bzip2 files of tar archives, one decoding past the 16 MiB a scan holds	synthetic, written by Debar's acceptance crate	1
