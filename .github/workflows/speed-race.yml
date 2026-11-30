@@ -48,7 +48,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The corpus a scheduled run races: synthetic, or a debar-speed-corpus version such as v1.
   CORPUS: synthetic
 
 jobs:
