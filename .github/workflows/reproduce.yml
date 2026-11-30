@@ -1,0 +1,51 @@
+name: Reproduce a published result
+
+on:
+  workflow_dispatch:
+    inputs:
+      results-file:
+        description: The results file to rerun, such as results/2026-11-30-46351687496.json.
+        required: true
+        type: string
+      kinds:
+        description: A comma-separated subset of its kinds, or empty for every kind.
+        required: false
+        type: string
+        default: ""
+      rounds:
+        description: How many interleaved rounds to time.
+        required: false
+        type: string
+        default: "5"
+      scan-seconds:
+        description: About how many seconds each scanner spends on one kind in one round.
+        required: false
+        type: string
+        default: "10"
+      runner:
+        description: The runner, which picks the architecture.
+        required: false
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+        default: ubuntu-24.04
+
+permissions: {}
+
+jobs:
+  reproduce:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the race
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rerun the result as race/reproduce does on any machine
+        run: race/reproduce "$RESULTS_FILE" "$RUNNER_TEMP/reproduce" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          RESULTS_FILE: ${{ inputs.results-file }}
+          KINDS: ${{ inputs.kinds }}
+          ROUNDS: ${{ inputs.rounds }}
+          SCAN_SECONDS: ${{ inputs.scan-seconds }}

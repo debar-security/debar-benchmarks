@@ -60,6 +60,72 @@ def observer_package(observer_image):
     return f"{HARNESS}/pkgs/container/{name}"
 
 
+def package_link(image):
+    path = image.split("@")[0].removeprefix("ghcr.io/")
+    if "/" not in path:
+        return f"https://{image.split('@')[0]}"
+    owner, name = path.split("/", 1)
+    organisation = DEBAR.rstrip("/").rsplit("/", 2)[-2]
+    kind = "orgs" if owner == organisation else "users"
+    return f"https://github.com/{kind}/{owner}/packages/container/package/{name}"
+
+
+def pinned_inputs(record, record_name):
+    corpus = record["corpus"]
+    corpus_line = (
+        f"[{CORPUS.rsplit('/', 1)[-1]}]({CORPUS}) release [{corpus}]({CORPUS}/releases/tag/{corpus})"
+        if not is_synthetic(record)
+        else f"synthetic slices written by Debar's `acceptance` crate at the Debar commit (the [{CORPUS.rsplit('/', 1)[-1]}]({CORPUS}) corpus replaces them)"
+    )
+    return "\n".join(
+        [
+            f"- Race code: [{REPOSITORY.rsplit('/', 1)[-1]}]({REPOSITORY}) at [{short(record['race_commit'])}]({REPOSITORY}/tree/{record['race_commit']})",
+            f"- Debar: [{DEBAR.rsplit('/', 1)[-1]}]({DEBAR}) at [{short(record['debar_commit'])}]({DEBAR}/tree/{record['debar_commit']}), built in [`{record['debar_toolchain_image']}`]({package_link(record['debar_toolchain_image'])})",
+            f"- ClamAV and its databases: [`{record['observer_image']}`]({package_link(record['observer_image'])}), from [{HARNESS.rsplit('/', 1)[-1]}]({HARNESS}) at [{short(record['harness_commit'])}]({HARNESS}/tree/{record['harness_commit']}), which also holds the positive control",
+            f"- Corpus: {corpus_line}",
+            f"- Results file: [`{record_name}`]({record_name}), run [{record['run_url'].rsplit('/', 1)[-1]}]({record['run_url']})",
+        ]
+    )
+
+
+def reproduce_commands(record, record_name):
+    race_name = REPOSITORY.rsplit("/", 1)[-1]
+    return "\n".join(
+        [
+            "Locally, with git, Python 3 and Docker (the corpus needs Python 3.12):",
+            "",
+            "```sh",
+            f"git clone {REPOSITORY}.git && cd {race_name}",
+            f"race/reproduce {record_name} ../reproduce-work",
+            "```",
+            "",
+            "A quick check on a subset: `KINDS=text,pdf ROUNDS=1 SCAN_SECONDS=2 THREADS=0 race/reproduce "
+            + record_name
+            + " ../reproduce-work`.",
+            "",
+            "On GitHub's runners, from a fork of this repository:",
+            "",
+            "```sh",
+            f"gh workflow run reproduce.yml -R YOUR_ACCOUNT/{race_name} -f results-file={record_name} -f runner=ubuntu-24.04",
+            f"gh workflow run speed-race.yml -R YOUR_ACCOUNT/{race_name} -f debar-ref={record['debar_commit']} \\",
+            f"  -f harness-ref={record['harness_commit']} -f corpus={record['corpus']} -f publish=false",
+            "```",
+        ]
+    )
+
+
+REPRODUCE_STEPS = """`race/reproduce` reads every commit, digest and the corpus from the results file, then:
+
+1. clones the race code, Debar and the harness at the recorded commits;
+2. builds Debar's `debar` and `debar-compiler` in the recorded toolchain image (`./in-toolchain cargo build --release --locked`);
+3. writes the corpus: the synthetic slices with Debar's `acceptance` crate, or the recorded debar-speed-corpus release, fetched and checked file by file against its manifests and `SHA256SUMS`;
+4. builds the positive control with the harness's fixture scripts;
+5. runs `race/race`, which starts the recorded observer image with no network and both scanners inside, checks the detections are identical and times the interleaved rounds;
+6. writes the machine record and every timing to `WORK_DIRECTORY/output`, and prints its ratios beside the published ones for the same architecture.
+
+`OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on."""
+
+
 def chart_path(architecture):
     return f"charts/{architecture['architecture']}.svg"
 
@@ -250,6 +316,16 @@ def readme(record, record_name):
                 "",
             ]
     parts += [
+        "## Reproduce a comparison",
+        "",
+        "Every input of the results above is pinned:",
+        "",
+        pinned_inputs(record, record_name),
+        "",
+        reproduce_commands(record, record_name),
+        "",
+        "What the script does, step by step: [PERFORMANCE.md](PERFORMANCE.md#reproduce-a-comparison).",
+        "",
         "## Other scanners",
         "",
         "A speed ratio is only honest between scanners that run the same signatures and find the same detections, "
@@ -450,6 +526,16 @@ def performance(record, record_name, history, method, alternatives):
         if threaded:
             parts += [raw_rounds(architecture, threaded=True), ""]
         parts += ["</details>", ""]
+    parts += [
+        "## Reproduce a comparison",
+        "",
+        pinned_inputs(record, record_name),
+        "",
+        reproduce_commands(record, record_name),
+        "",
+        REPRODUCE_STEPS,
+        "",
+    ]
     parts += [method.strip(), "", alternatives.strip(), "", "## History", ""]
     parts += [
         "Every run's results file, never rewritten. Ratios are the medians of one thread.",

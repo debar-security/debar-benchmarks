@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
+
+usage="usage: $0 RESULTS_FILE WORK_DIRECTORY
+Reruns a published result with the commits, images and corpus its provenance names, on this machine.
+Needs git, python3 (3.12 for a corpus version) and Docker.
+Environment: ROUNDS (5), SCAN_SECONDS (10), THREADS (the processor count; 0 leaves out the clamd race),
+KINDS (a comma-separated subset, default every kind), OBSERVER_IMAGE and DEBAR_TOOLCHAIN_IMAGE (default the
+recorded ones, to use a copy of the same image under another name)."
+if [ "$#" -ne 2 ]; then
+    echo "$usage" >&2
+    exit 2
+fi
+results_file="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+mkdir -p "$2"
+work="$(cd "$2" && pwd)"
+
+recorded() { python3 -I -c 'import json, sys; value = json.load(open(sys.argv[1]))
+for key in sys.argv[2].split("."): value = value[key]
+print(value or "")' "$results_file" "$1"; }
+
+checkout() {
+    local repository="$1" commit="$2" directory="$3"
+    if [ ! -d "$directory/.git" ]; then
+        git clone --quiet "$repository.git" "$directory"
+    fi
+    git -C "$directory" fetch --quiet origin "$commit" 2> /dev/null || git -C "$directory" fetch --quiet origin
+    git -C "$directory" checkout --quiet --detach "$commit"
+}
+
+corpus="$(recorded corpus)"
+debar_commit="$(recorded debar_commit)"
+harness_commit="$(recorded harness_commit)"
+race_commit="$(recorded race_commit)"
+export DEBAR_TOOLCHAIN_IMAGE="${DEBAR_TOOLCHAIN_IMAGE:-$(recorded debar_toolchain_image)}"
+export OBSERVER_IMAGE="${OBSERVER_IMAGE:-$(recorded observer_image)}"
+
+checkout "$(recorded repositories.race)" "$race_commit" "$work/race"
+checkout "$(recorded repositories.debar)" "$debar_commit" "$work/debar"
+checkout "$(recorded repositories.harness)" "$harness_commit" "$work/harness"
+
+echo "building Debar $debar_commit in $DEBAR_TOOLCHAIN_IMAGE" >&2
+(cd "$work/debar" && ./in-toolchain cargo build --release --locked --bin debar --bin debar-compiler)
+
+if [ "$corpus" = synthetic ]; then
+    kinds_source="$work/race/race/kinds-synthetic.tsv"
+    rm -rf "$work/debar/synthetic-corpus"
+    cp -R "$work/race/race/synthetic-corpus" "$work/debar/synthetic-corpus"
+    cp "$work/debar/Cargo.lock" "$work/debar/synthetic-corpus/"
+    (cd "$work/debar" &&
+        ./in-toolchain cargo update --workspace --manifest-path synthetic-corpus/Cargo.toml &&
+        ./in-toolchain cargo run --release --locked --manifest-path synthetic-corpus/Cargo.toml -- \
+            /work/synthetic-corpus/slices)
+    corpus_directory="$work/debar/synthetic-corpus/slices"
+else
+    kinds_source="$work/race/race/kinds-corpus.tsv"
+    checkout "$(recorded repositories.corpus)" "$(recorded corpus_commit)" "$work/speed-corpus"
+    corpus_directory="$work/corpus-files"
+fi
+
+kinds_file="$work/kinds.tsv"
+if [ -n "${KINDS:-}" ]; then
+    awk -F'\t' -v wanted="$KINDS" 'BEGIN { count = split(wanted, list, ","); for (i = 1; i <= count; i++) keep[list[i]] = 1 }
+        keep[$1]' "$kinds_source" > "$kinds_file"
+else
+    cp "$kinds_source" "$kinds_file"
+fi
+
+if [ "$corpus" != synthetic ]; then
+    # shellcheck disable=SC2046
+    python3 -I "$work/speed-corpus/corpus.py" fetch --version "${corpus#v}" --out "$corpus_directory" \
+        --kinds $(cut -f1 "$kinds_file")
+fi
+
+rm -rf "$work/positive-control" "$work/output"
+"$work/harness/fixtures/build" "$work/positive-control"
+"$work/harness/fixtures/build-containers" "$work/positive-control"
+"$work/harness/fixtures/build-scan-core" "$work/positive-control"
+
+HARNESS_COMMIT="$harness_commit" DEBAR_COMMIT="$debar_commit" CORPUS="$corpus" \
+THREADS="${THREADS:-$(getconf _NPROCESSORS_ONLN)}" \
+    "$work/race/race/race" "$work/debar/target/release" "$corpus_directory" "$kinds_file" \
+    "$work/positive-control" "$work/output"
+python3 -I "$work/race/report/results.py" collect "$work/output" "$kinds_file" "$work/output/architecture.json"
+python3 -I "$(cd "$(dirname "$0")/.." && pwd)/report/compare.py" "$results_file" "$work/output/architecture.json"

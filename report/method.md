@@ -48,14 +48,3 @@ These are turned off in ClamAV for the race, and are what a user of ClamAV gets 
 - ClamAV's archive, document and mail parsers that Debar does not have, turned off by the switch file. Debar's roadmap lists as not yet built: xz, 7z, RAR, CAB, CPIO and other archives; OLE2 macro readers, the XLM listing and decryption; PDF decryption; normalised scripts and `data:` URIs in web pages.
 
 Debar's own roadmap says what each piece is waiting on.
-
-### Rerun it
-
-In a fork of this repository, one command:
-
-```sh
-gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks \
-  -f debar-ref=DEBAR_COMMIT -f harness-ref=HARNESS_COMMIT -f corpus=CORPUS
-```
-
-with the Debar commit, harness commit and corpus of the run you are checking, from its provenance table, and your fork checked out at that run's race commit. The run writes a results file like the one here, from the same images and files.
