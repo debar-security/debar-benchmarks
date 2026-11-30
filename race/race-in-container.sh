@@ -356,7 +356,7 @@ debar_threaded_wall_seconds() {
     local folder="$1" copies="$2" farm started finished scanned detected cut expected expected_detected
     farm="$(farm_of "$folder" "$copies")"
     started="$EPOCHREALTIME"
-    if ! /debar/debar measure-scan --threads "$threads" --image "$debar_image" "$farm" > "$scanner_output" 2>&1; then
+    if ! /debar/debar measure-scan --image "$debar_image" --threads "$threads" "$farm" > "$scanner_output" 2>&1; then
         echo "Debar could not scan $copies copies of $folder on $threads threads:" >&2
         tail -n 40 "$scanner_output" >&2
         exit 1
