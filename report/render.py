@@ -335,7 +335,7 @@ def command_lines(architecture):
             f"#   {machine['clamd configuration']}",
             "clamdscan --multiscan --no-summary FARM",
             f"# Debar, {threads} threads",
-            f"debar measure-scan --threads {threads} --image IMAGE FARM",
+            f"debar measure-scan --image IMAGE --threads {threads} FARM",
         ]
     lines += ["```"]
     return "\n".join(lines)
