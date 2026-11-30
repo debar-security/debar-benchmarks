@@ -1,0 +1,7 @@
+system	programs from /usr/bin of the image Debar is built in	the first 4 MiB of /usr/bin in Debar's toolchain image
+text	plain text	synthetic, written by Debar's acceptance crate
+html	HTML pages	synthetic, written by Debar's acceptance crate
+binary	random bytes, which both scanners type as UTF-16BE text, not as binary data	synthetic, written by Debar's acceptance crate
+pdf	PDF documents	synthetic, written by Debar's acceptance crate
+ole2	OLE2 containers in which neither scanner reaches a stream: typing and the container header only	synthetic, written by Debar's acceptance crate
+tar	tar archives	synthetic, written by Debar's acceptance crate

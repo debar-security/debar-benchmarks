@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+usage="usage: $0 DEBAR_RELEASE_DIRECTORY CORPUS_DIRECTORY KINDS_FILE POSITIVE_CONTROL_DIRECTORY RESULTS_DIRECTORY
+(environment: OBSERVER_IMAGE, DEBAR_COMMIT, HARNESS_COMMIT, CORPUS; optional ROUNDS, SCAN_SECONDS, THREADS, DEBAR_TOOLCHAIN_IMAGE)"
+if [ "$#" -ne 5 ]; then
+    echo "$usage" >&2
+    exit 2
+fi
+: "${OBSERVER_IMAGE:?$usage}" "${DEBAR_COMMIT:?$usage}" "${HARNESS_COMMIT:?$usage}" "${CORPUS:?$usage}"
+race="$(cd "$(dirname "$0")" && pwd)"
+debar_release="$(cd "$1" && pwd)"
+corpus="$(cd "$2" && pwd)"
+kinds_file="$(cd "$(dirname "$3")" && pwd)/$(basename "$3")"
+positive_control="$(cd "$4" && pwd)"
+mkdir -p "$5"
+results="$(cd "$5" && pwd)"
+chmod 777 "$results"
+
+{
+    echo "race commit: $(git -C "$race" rev-parse HEAD)"
+    echo "harness commit: $HARNESS_COMMIT"
+    echo "Debar commit: $DEBAR_COMMIT"
+    echo "Debar built in: ${DEBAR_TOOLCHAIN_IMAGE:-not recorded}"
+    echo "observer image: $OBSERVER_IMAGE"
+    echo "corpus: $CORPUS"
+    echo "runner image: ${ImageOS:-not a GitHub runner} ${ImageVersion:-}"
+    echo "host operating system: $(. /etc/os-release && echo "$PRETTY_NAME")"
+    echo "docker: $(docker version --format '{{.Server.Version}}')"
+} > "$results/run.txt"
+
+exec docker run --rm --network none --entrypoint bash \
+    --tmpfs /tmp/speed-race:rw,exec,size=6g,mode=1777 \
+    --tmpfs /tmp/reference-temporary-files:rw,size=4g,mode=1777 \
+    --volume "$race:/race:ro" \
+    --volume "$kinds_file:/kinds.tsv:ro" \
+    --volume "$debar_release:/debar:ro" \
+    --volume "$corpus:/corpus:ro" \
+    --volume "$positive_control:/positive-control:ro" \
+    --volume "$results:/results" \
+    "$OBSERVER_IMAGE" /race/race-in-container.sh "${ROUNDS:-5}" "${SCAN_SECONDS:-10}" "${THREADS:-0}" /results

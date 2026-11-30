@@ -1,0 +1,12 @@
+text	plain-text documents	govdocs1
+html	web pages	govdocs1
+pdf	PDF documents	govdocs1
+ole2	Word, Excel and PowerPoint 97-2003 documents	govdocs1
+gzip	gzip files as found on the web	govdocs1
+ooxml	Word, Excel and PowerPoint 2007+ documents	NapierOne
+zip	ZIP archives (Deflate) of office documents and PDFs	NapierOne
+tar-gzip	upstream source tarballs, .orig.tar.gz	Debian 13 (trixie)
+tar	upstream source tarballs, decompressed	Debian 13 (trixie)
+bzip2	upstream source tarballs, .orig.tar.bz2	Debian 13 (trixie)
+mail	single email messages, RFC 822	Enron email corpus
+system	regular files under /usr of buildpack-deps:trixie (linux/amd64)	buildpack-deps:trixie

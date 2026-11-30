@@ -1,0 +1,208 @@
+name: Speed race
+
+on:
+  workflow_dispatch:
+    inputs:
+      debar-ref:
+        description: The Debar commit or ref to race.
+        required: false
+        type: string
+        default: main
+      harness-ref:
+        description: The harness commit or ref whose observer image and positive control the race uses.
+        required: false
+        type: string
+        default: main
+      corpus:
+        description: The corpus, a debar-speed-corpus version number (1, 2, ...) or synthetic; empty is the CORPUS below.
+        required: false
+        type: string
+        default: ""
+      rounds:
+        description: How many interleaved rounds to time.
+        required: false
+        type: string
+        default: "5"
+      scan-seconds:
+        description: About how many seconds each scanner spends on one kind in one round.
+        required: false
+        type: string
+        default: "10"
+      threads:
+        description: Threads for the clamd race; 0 leaves it out, empty uses the runner's processor count.
+        required: false
+        type: string
+        default: ""
+      publish:
+        description: Commit the results file, README, PERFORMANCE and charts.
+        required: false
+        type: boolean
+        default: true
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  # The corpus a scheduled run races: synthetic, or a debar-speed-corpus version such as v1.
+  CORPUS: synthetic
+
+jobs:
+  race:
+    name: race (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the race
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: benchmarks
+          persist-credentials: false
+      - name: Check out the harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/debar-clamav-harness
+          ref: ${{ inputs.harness-ref || 'main' }}
+          path: harness
+          persist-credentials: false
+      - name: Check out Debar
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/debar
+          ref: ${{ inputs.debar-ref || 'main' }}
+          path: debar
+          persist-credentials: false
+      - name: Choose the corpus
+        run: |
+          corpus="${CORPUS_INPUT:-$CORPUS}"
+          case "$corpus" in
+            synthetic) ;;
+            v[0-9]*) corpus="${corpus#v}" ;&
+            [0-9]*) corpus="v$corpus" ;;
+            *) echo "corpus is a version number or synthetic, not $corpus" >&2; exit 2 ;;
+          esac
+          echo "CORPUS=$corpus" >> "$GITHUB_ENV"
+        env:
+          CORPUS_INPUT: ${{ inputs.corpus }}
+      - name: Build Debar
+        working-directory: debar
+        run: ./in-toolchain cargo build --release --locked --bin debar --bin debar-compiler
+      - name: Write the synthetic corpus of Debar's throughput ratchet
+        if: env.CORPUS == 'synthetic'
+        run: |
+          cp -R benchmarks/race/synthetic-corpus debar/synthetic-corpus
+          cp debar/Cargo.lock debar/synthetic-corpus/
+          cd debar
+          ./in-toolchain cargo update --workspace --manifest-path synthetic-corpus/Cargo.toml
+          locked_versions() { awk '/^name = /{ name = $3 } /^version = /{ print name, $3 }' "$1" | sort; }
+          moved="$(comm -13 <(locked_versions Cargo.lock) <(locked_versions synthetic-corpus/Cargo.lock) |
+            grep -v '^"synthetic-corpus" ' || true)"
+          if [ -n "$moved" ]; then
+            echo "the corpus would build with versions Debar does not lock: $moved" >&2
+            exit 1
+          fi
+          ./in-toolchain cargo run --release --locked --manifest-path synthetic-corpus/Cargo.toml -- \
+            /work/synthetic-corpus/slices
+          echo "CORPUS_DIRECTORY=debar/synthetic-corpus/slices" >> "$GITHUB_ENV"
+          echo "KINDS_FILE=benchmarks/race/kinds-synthetic.tsv" >> "$GITHUB_ENV"
+      - name: Fetch the corpus release
+        if: env.CORPUS != 'synthetic'
+        run: |
+          git clone --quiet --branch "$CORPUS" --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus.git" speed-corpus
+          echo "CORPUS_COMMIT=$(git -C speed-corpus rev-parse HEAD)" >> "$GITHUB_ENV"
+          curl --fail --location --silent --show-error --retry 3 --output SHA256SUMS \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus/releases/download/$CORPUS/SHA256SUMS"
+          echo "CORPUS_SHA256SUMS_SHA256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          python3 -I speed-corpus/corpus.py fetch --version "${CORPUS#v}" --out corpus-files \
+            --kinds $(cut -f1 benchmarks/race/kinds-corpus.tsv)
+          echo "CORPUS_DIRECTORY=corpus-files" >> "$GITHUB_ENV"
+          echo "KINDS_FILE=benchmarks/race/kinds-corpus.tsv" >> "$GITHUB_ENV"
+      - name: Write the positive control, files that signatures detect
+        run: |
+          harness/fixtures/build positive-control
+          harness/fixtures/build-containers positive-control
+          harness/fixtures/build-scan-core positive-control
+      - name: Race Debar against ClamAV
+        run: |
+          OBSERVER_IMAGE="$(cat harness/observer-image)" \
+          HARNESS_COMMIT="$(git -C harness rev-parse HEAD)" \
+          DEBAR_COMMIT="$(git -C debar rev-parse HEAD)" \
+          DEBAR_TOOLCHAIN_IMAGE="$(cat debar/toolchain-image)" \
+          THREADS="${THREADS_INPUT:-$(nproc)}" \
+            benchmarks/race/race debar/target/release "$CORPUS_DIRECTORY" "$KINDS_FILE" positive-control race-output
+        env:
+          ROUNDS: ${{ inputs.rounds || '5' }}
+          SCAN_SECONDS: ${{ inputs.scan-seconds || '10' }}
+          THREADS_INPUT: ${{ inputs.threads }}
+      - name: Collect the results
+        run: |
+          python3 -I benchmarks/report/results.py collect race-output "$KINDS_FILE" "race-output/architecture.json"
+          {
+            echo "CORPUS=$CORPUS"
+            echo "CORPUS_COMMIT=${CORPUS_COMMIT:-}"
+            echo "CORPUS_SHA256SUMS_SHA256=${CORPUS_SHA256SUMS_SHA256:-}"
+          } > race-output/corpus.env
+          cat race-output/machine.txt race-output/files.tsv race-output/detections.txt
+      - name: Keep the race's output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: race-${{ matrix.runner }}
+          path: race-output
+          if-no-files-found: error
+
+  publish:
+    name: publish
+    needs: race
+    if: github.event_name == 'schedule' || inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the race
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch both architectures' output
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: race-output
+          pattern: race-*
+      - name: Write the results file, README, PERFORMANCE and charts
+        run: |
+          # shellcheck disable=SC1091
+          . race-output/race-ubuntu-24.04/corpus.env
+          export CORPUS CORPUS_COMMIT CORPUS_SHA256SUMS_SHA256
+          RUN_DATE="$(date -u +%Y-%m-%d)"
+          export RUN_DATE
+          export RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          python3 -I report/results.py assemble "results/$RUN_DATE-$GITHUB_RUN_ID.json" \
+            race-output/race-ubuntu-24.04/architecture.json race-output/race-ubuntu-24.04-arm/architecture.json
+          python3 -I report/render.py .
+          cat README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results charts README.md PERFORMANCE.md
+          git commit --quiet --signoff --message "Record the speed race of $(date -u +%Y-%m-%d), run $GITHUB_RUN_ID" \
+            --message "From $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          authorization="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          for attempt in 1 2 3; do
+            git -c http.extraheader="Authorization: Basic $authorization" pull --quiet --rebase origin main &&
+              git -c http.extraheader="Authorization: Basic $authorization" push --quiet origin HEAD:main && exit 0
+            echo "push attempt $attempt failed" >&2
+          done
+          exit 1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
