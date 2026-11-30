@@ -20,88 +20,88 @@
 <text class="muted" x="604.0" y="416" text-anchor="middle">200</text>
 <text class="muted" x="344.0" y="432" text-anchor="middle">MiB/s</text>
 <text class="muted" x="716" y="54" text-anchor="end">Debar is</text>
-<text class="text" x="76" y="83.0" text-anchor="end">system</text>
-<rect class="reference" x="84" y="64" width="19.7" height="14" rx="2"><title>ClamAV clamscan system: 7.58 MiB/s (lowest 7.41, highest 7.65)</title></rect>
-<line class="whisker" x1="103.3" y1="71.0" x2="103.9" y2="71.0" stroke-width="1.5"/>
-<line class="whisker" x1="103.3" y1="67.0" x2="103.3" y2="75.0" stroke-width="1.5"/>
-<line class="whisker" x1="103.9" y1="67.0" x2="103.9" y2="75.0" stroke-width="1.5"/>
-<text class="muted" x="109.9" y="75.0" font-size="11">7.58</text>
-<rect class="debar" x="84" y="80" width="196.0" height="14" rx="2"><title>Debar system: 75.4 MiB/s (lowest 75.0, highest 76.6)</title></rect>
-<line class="whisker" x1="279.1" y1="87.0" x2="283.1" y2="87.0" stroke-width="1.5"/>
-<line class="whisker" x1="279.1" y1="83.0" x2="279.1" y2="91.0" stroke-width="1.5"/>
-<line class="whisker" x1="283.1" y1="83.0" x2="283.1" y2="91.0" stroke-width="1.5"/>
-<text class="muted" x="289.1" y="91.0" font-size="11">75.4</text>
-<text class="text" x="716" y="83.0" text-anchor="end" font-weight="600">10× faster</text>
-<text class="text" x="76" y="131.0" text-anchor="end">text</text>
-<rect class="reference" x="84" y="112" width="21.2" height="14" rx="2"><title>ClamAV clamscan text: 8.15 MiB/s (lowest 7.92, highest 8.26)</title></rect>
-<line class="whisker" x1="104.6" y1="119.0" x2="105.5" y2="119.0" stroke-width="1.5"/>
-<line class="whisker" x1="104.6" y1="115.0" x2="104.6" y2="123.0" stroke-width="1.5"/>
-<line class="whisker" x1="105.5" y1="115.0" x2="105.5" y2="123.0" stroke-width="1.5"/>
-<text class="muted" x="111.5" y="123.0" font-size="11">8.15</text>
-<rect class="debar" x="84" y="128" width="155.4" height="14" rx="2"><title>Debar text: 59.8 MiB/s (lowest 58.8, highest 60.0)</title></rect>
-<line class="whisker" x1="237.0" y1="135.0" x2="240.0" y2="135.0" stroke-width="1.5"/>
-<line class="whisker" x1="237.0" y1="131.0" x2="237.0" y2="139.0" stroke-width="1.5"/>
-<line class="whisker" x1="240.0" y1="131.0" x2="240.0" y2="139.0" stroke-width="1.5"/>
-<text class="muted" x="246.0" y="139.0" font-size="11">59.8</text>
-<text class="text" x="716" y="131.0" text-anchor="end" font-weight="600">7.4× faster</text>
-<text class="text" x="76" y="179.0" text-anchor="end">html</text>
-<rect class="reference" x="84" y="160" width="17.0" height="14" rx="2"><title>ClamAV clamscan html: 6.55 MiB/s (lowest 6.37, highest 6.64)</title></rect>
-<line class="whisker" x1="100.6" y1="167.0" x2="101.3" y2="167.0" stroke-width="1.5"/>
-<line class="whisker" x1="100.6" y1="163.0" x2="100.6" y2="171.0" stroke-width="1.5"/>
-<line class="whisker" x1="101.3" y1="163.0" x2="101.3" y2="171.0" stroke-width="1.5"/>
-<text class="muted" x="107.3" y="171.0" font-size="11">6.55</text>
-<rect class="debar" x="84" y="176" width="87.7" height="14" rx="2"><title>Debar html: 33.7 MiB/s (lowest 33.6, highest 33.8)</title></rect>
-<line class="whisker" x1="171.2" y1="183.0" x2="171.9" y2="183.0" stroke-width="1.5"/>
-<line class="whisker" x1="171.2" y1="179.0" x2="171.2" y2="187.0" stroke-width="1.5"/>
-<line class="whisker" x1="171.9" y1="179.0" x2="171.9" y2="187.0" stroke-width="1.5"/>
-<text class="muted" x="177.9" y="187.0" font-size="11">33.7</text>
-<text class="text" x="716" y="179.0" text-anchor="end" font-weight="600">5.2× faster</text>
-<text class="text" x="76" y="227.0" text-anchor="end">binary</text>
-<rect class="reference" x="84" y="208" width="24.2" height="14" rx="2"><title>ClamAV clamscan binary: 9.31 MiB/s (lowest 8.58, highest 10.0)</title></rect>
-<line class="whisker" x1="106.3" y1="215.0" x2="110.1" y2="215.0" stroke-width="1.5"/>
-<line class="whisker" x1="106.3" y1="211.0" x2="106.3" y2="219.0" stroke-width="1.5"/>
-<line class="whisker" x1="110.1" y1="211.0" x2="110.1" y2="219.0" stroke-width="1.5"/>
-<text class="muted" x="116.1" y="219.0" font-size="11">9.31</text>
-<rect class="debar" x="84" y="224" width="171.3" height="14" rx="2"><title>Debar binary: 65.9 MiB/s (lowest 64.9, highest 66.7)</title></rect>
-<line class="whisker" x1="252.7" y1="231.0" x2="257.3" y2="231.0" stroke-width="1.5"/>
-<line class="whisker" x1="252.7" y1="227.0" x2="252.7" y2="235.0" stroke-width="1.5"/>
-<line class="whisker" x1="257.3" y1="227.0" x2="257.3" y2="235.0" stroke-width="1.5"/>
-<text class="muted" x="263.3" y="235.0" font-size="11">65.9</text>
-<text class="text" x="716" y="227.0" text-anchor="end" font-weight="600">7.1× faster</text>
-<text class="text" x="76" y="275.0" text-anchor="end">pdf</text>
-<rect class="reference" x="84" y="256" width="1.6" height="14" rx="2"><title>ClamAV clamscan pdf: 0.63 MiB/s (lowest 0.61, highest 0.65)</title></rect>
-<line class="whisker" x1="85.6" y1="263.0" x2="85.7" y2="263.0" stroke-width="1.5"/>
-<line class="whisker" x1="85.6" y1="259.0" x2="85.6" y2="267.0" stroke-width="1.5"/>
-<line class="whisker" x1="85.7" y1="259.0" x2="85.7" y2="267.0" stroke-width="1.5"/>
-<text class="muted" x="91.7" y="267.0" font-size="11">0.63</text>
-<rect class="debar" x="84" y="272" width="74.2" height="14" rx="2"><title>Debar pdf: 28.5 MiB/s (lowest 28.3, highest 28.7)</title></rect>
-<line class="whisker" x1="157.7" y1="279.0" x2="158.6" y2="279.0" stroke-width="1.5"/>
-<line class="whisker" x1="157.7" y1="275.0" x2="157.7" y2="283.0" stroke-width="1.5"/>
-<line class="whisker" x1="158.6" y1="275.0" x2="158.6" y2="283.0" stroke-width="1.5"/>
-<text class="muted" x="164.6" y="283.0" font-size="11">28.5</text>
-<text class="text" x="716" y="275.0" text-anchor="end" font-weight="600">45× faster</text>
-<text class="text" x="76" y="323.0" text-anchor="end">ole2</text>
-<rect class="reference" x="84" y="304" width="29.2" height="14" rx="2"><title>ClamAV clamscan ole2: 11.2 MiB/s (lowest 10.7, highest 11.5)</title></rect>
-<line class="whisker" x1="111.8" y1="311.0" x2="114.0" y2="311.0" stroke-width="1.5"/>
-<line class="whisker" x1="111.8" y1="307.0" x2="111.8" y2="315.0" stroke-width="1.5"/>
-<line class="whisker" x1="114.0" y1="307.0" x2="114.0" y2="315.0" stroke-width="1.5"/>
-<text class="muted" x="120.0" y="315.0" font-size="11">11.2</text>
-<rect class="debar" x="84" y="320" width="375.5" height="14" rx="2"><title>Debar ole2: 144 MiB/s (lowest 143, highest 145)</title></rect>
-<line class="whisker" x1="456.0" y1="327.0" x2="460.2" y2="327.0" stroke-width="1.5"/>
-<line class="whisker" x1="456.0" y1="323.0" x2="456.0" y2="331.0" stroke-width="1.5"/>
-<line class="whisker" x1="460.2" y1="323.0" x2="460.2" y2="331.0" stroke-width="1.5"/>
-<text class="muted" x="466.2" y="331.0" font-size="11">144</text>
-<text class="text" x="716" y="323.0" text-anchor="end" font-weight="600">13× faster</text>
-<text class="text" x="76" y="371.0" text-anchor="end">tar</text>
-<rect class="reference" x="84" y="352" width="3.1" height="14" rx="2"><title>ClamAV clamscan tar: 1.19 MiB/s (lowest 1.16, highest 1.22)</title></rect>
-<line class="whisker" x1="87.0" y1="359.0" x2="87.2" y2="359.0" stroke-width="1.5"/>
-<line class="whisker" x1="87.0" y1="355.0" x2="87.0" y2="363.0" stroke-width="1.5"/>
-<line class="whisker" x1="87.2" y1="355.0" x2="87.2" y2="363.0" stroke-width="1.5"/>
-<text class="muted" x="93.2" y="363.0" font-size="11">1.19</text>
-<rect class="debar" x="84" y="368" width="94.5" height="14" rx="2"><title>Debar tar: 36.3 MiB/s (lowest 36.2, highest 36.4)</title></rect>
-<line class="whisker" x1="178.2" y1="375.0" x2="178.6" y2="375.0" stroke-width="1.5"/>
-<line class="whisker" x1="178.2" y1="371.0" x2="178.2" y2="379.0" stroke-width="1.5"/>
-<line class="whisker" x1="178.6" y1="371.0" x2="178.6" y2="379.0" stroke-width="1.5"/>
-<text class="muted" x="184.6" y="379.0" font-size="11">36.3</text>
-<text class="text" x="716" y="371.0" text-anchor="end" font-weight="600">31× faster</text>
+<text class="text" x="76" y="83.0" text-anchor="end">text</text>
+<rect class="reference" x="84" y="64" width="21.2" height="14" rx="2"><title>ClamAV clamscan text: 8.15 MiB/s (lowest 7.92, highest 8.26)</title></rect>
+<line class="whisker" x1="104.6" y1="71.0" x2="105.5" y2="71.0" stroke-width="1.5"/>
+<line class="whisker" x1="104.6" y1="67.0" x2="104.6" y2="75.0" stroke-width="1.5"/>
+<line class="whisker" x1="105.5" y1="67.0" x2="105.5" y2="75.0" stroke-width="1.5"/>
+<text class="muted" x="111.5" y="75.0" font-size="11">8.15</text>
+<rect class="debar" x="84" y="80" width="155.4" height="14" rx="2"><title>Debar text: 59.8 MiB/s (lowest 58.8, highest 60.0)</title></rect>
+<line class="whisker" x1="237.0" y1="87.0" x2="240.0" y2="87.0" stroke-width="1.5"/>
+<line class="whisker" x1="237.0" y1="83.0" x2="237.0" y2="91.0" stroke-width="1.5"/>
+<line class="whisker" x1="240.0" y1="83.0" x2="240.0" y2="91.0" stroke-width="1.5"/>
+<text class="muted" x="246.0" y="91.0" font-size="11">59.8</text>
+<text class="text" x="716" y="83.0" text-anchor="end" font-weight="600">7.4× faster</text>
+<text class="text" x="76" y="131.0" text-anchor="end">html</text>
+<rect class="reference" x="84" y="112" width="17.0" height="14" rx="2"><title>ClamAV clamscan html: 6.55 MiB/s (lowest 6.37, highest 6.64)</title></rect>
+<line class="whisker" x1="100.6" y1="119.0" x2="101.3" y2="119.0" stroke-width="1.5"/>
+<line class="whisker" x1="100.6" y1="115.0" x2="100.6" y2="123.0" stroke-width="1.5"/>
+<line class="whisker" x1="101.3" y1="115.0" x2="101.3" y2="123.0" stroke-width="1.5"/>
+<text class="muted" x="107.3" y="123.0" font-size="11">6.55</text>
+<rect class="debar" x="84" y="128" width="87.7" height="14" rx="2"><title>Debar html: 33.7 MiB/s (lowest 33.6, highest 33.8)</title></rect>
+<line class="whisker" x1="171.2" y1="135.0" x2="171.9" y2="135.0" stroke-width="1.5"/>
+<line class="whisker" x1="171.2" y1="131.0" x2="171.2" y2="139.0" stroke-width="1.5"/>
+<line class="whisker" x1="171.9" y1="131.0" x2="171.9" y2="139.0" stroke-width="1.5"/>
+<text class="muted" x="177.9" y="139.0" font-size="11">33.7</text>
+<text class="text" x="716" y="131.0" text-anchor="end" font-weight="600">5.2× faster</text>
+<text class="text" x="76" y="179.0" text-anchor="end">pdf</text>
+<rect class="reference" x="84" y="160" width="1.6" height="14" rx="2"><title>ClamAV clamscan pdf: 0.63 MiB/s (lowest 0.61, highest 0.65)</title></rect>
+<line class="whisker" x1="85.6" y1="167.0" x2="85.7" y2="167.0" stroke-width="1.5"/>
+<line class="whisker" x1="85.6" y1="163.0" x2="85.6" y2="171.0" stroke-width="1.5"/>
+<line class="whisker" x1="85.7" y1="163.0" x2="85.7" y2="171.0" stroke-width="1.5"/>
+<text class="muted" x="91.7" y="171.0" font-size="11">0.63</text>
+<rect class="debar" x="84" y="176" width="74.2" height="14" rx="2"><title>Debar pdf: 28.5 MiB/s (lowest 28.3, highest 28.7)</title></rect>
+<line class="whisker" x1="157.7" y1="183.0" x2="158.6" y2="183.0" stroke-width="1.5"/>
+<line class="whisker" x1="157.7" y1="179.0" x2="157.7" y2="187.0" stroke-width="1.5"/>
+<line class="whisker" x1="158.6" y1="179.0" x2="158.6" y2="187.0" stroke-width="1.5"/>
+<text class="muted" x="164.6" y="187.0" font-size="11">28.5</text>
+<text class="text" x="716" y="179.0" text-anchor="end" font-weight="600">45× faster</text>
+<text class="text" x="76" y="227.0" text-anchor="end">ole2</text>
+<rect class="reference" x="84" y="208" width="29.2" height="14" rx="2"><title>ClamAV clamscan ole2: 11.2 MiB/s (lowest 10.7, highest 11.5)</title></rect>
+<line class="whisker" x1="111.8" y1="215.0" x2="114.0" y2="215.0" stroke-width="1.5"/>
+<line class="whisker" x1="111.8" y1="211.0" x2="111.8" y2="219.0" stroke-width="1.5"/>
+<line class="whisker" x1="114.0" y1="211.0" x2="114.0" y2="219.0" stroke-width="1.5"/>
+<text class="muted" x="120.0" y="219.0" font-size="11">11.2</text>
+<rect class="debar" x="84" y="224" width="375.5" height="14" rx="2"><title>Debar ole2: 144 MiB/s (lowest 143, highest 145)</title></rect>
+<line class="whisker" x1="456.0" y1="231.0" x2="460.2" y2="231.0" stroke-width="1.5"/>
+<line class="whisker" x1="456.0" y1="227.0" x2="456.0" y2="235.0" stroke-width="1.5"/>
+<line class="whisker" x1="460.2" y1="227.0" x2="460.2" y2="235.0" stroke-width="1.5"/>
+<text class="muted" x="466.2" y="235.0" font-size="11">144</text>
+<text class="text" x="716" y="227.0" text-anchor="end" font-weight="600">13× faster</text>
+<text class="text" x="76" y="275.0" text-anchor="end">tar</text>
+<rect class="reference" x="84" y="256" width="3.1" height="14" rx="2"><title>ClamAV clamscan tar: 1.19 MiB/s (lowest 1.16, highest 1.22)</title></rect>
+<line class="whisker" x1="87.0" y1="263.0" x2="87.2" y2="263.0" stroke-width="1.5"/>
+<line class="whisker" x1="87.0" y1="259.0" x2="87.0" y2="267.0" stroke-width="1.5"/>
+<line class="whisker" x1="87.2" y1="259.0" x2="87.2" y2="267.0" stroke-width="1.5"/>
+<text class="muted" x="93.2" y="267.0" font-size="11">1.19</text>
+<rect class="debar" x="84" y="272" width="94.5" height="14" rx="2"><title>Debar tar: 36.3 MiB/s (lowest 36.2, highest 36.4)</title></rect>
+<line class="whisker" x1="178.2" y1="279.0" x2="178.6" y2="279.0" stroke-width="1.5"/>
+<line class="whisker" x1="178.2" y1="275.0" x2="178.2" y2="283.0" stroke-width="1.5"/>
+<line class="whisker" x1="178.6" y1="275.0" x2="178.6" y2="283.0" stroke-width="1.5"/>
+<text class="muted" x="184.6" y="283.0" font-size="11">36.3</text>
+<text class="text" x="716" y="275.0" text-anchor="end" font-weight="600">31× faster</text>
+<text class="text" x="76" y="323.0" text-anchor="end">system</text>
+<rect class="reference" x="84" y="304" width="19.7" height="14" rx="2"><title>ClamAV clamscan system: 7.58 MiB/s (lowest 7.41, highest 7.65)</title></rect>
+<line class="whisker" x1="103.3" y1="311.0" x2="103.9" y2="311.0" stroke-width="1.5"/>
+<line class="whisker" x1="103.3" y1="307.0" x2="103.3" y2="315.0" stroke-width="1.5"/>
+<line class="whisker" x1="103.9" y1="307.0" x2="103.9" y2="315.0" stroke-width="1.5"/>
+<text class="muted" x="109.9" y="315.0" font-size="11">7.58</text>
+<rect class="debar" x="84" y="320" width="196.0" height="14" rx="2"><title>Debar system: 75.4 MiB/s (lowest 75.0, highest 76.6)</title></rect>
+<line class="whisker" x1="279.1" y1="327.0" x2="283.1" y2="327.0" stroke-width="1.5"/>
+<line class="whisker" x1="279.1" y1="323.0" x2="279.1" y2="331.0" stroke-width="1.5"/>
+<line class="whisker" x1="283.1" y1="323.0" x2="283.1" y2="331.0" stroke-width="1.5"/>
+<text class="muted" x="289.1" y="331.0" font-size="11">75.4</text>
+<text class="text" x="716" y="323.0" text-anchor="end" font-weight="600">10× faster</text>
+<text class="text" x="76" y="371.0" text-anchor="end">binary</text>
+<rect class="reference" x="84" y="352" width="24.2" height="14" rx="2"><title>ClamAV clamscan binary: 9.31 MiB/s (lowest 8.58, highest 10.0)</title></rect>
+<line class="whisker" x1="106.3" y1="359.0" x2="110.1" y2="359.0" stroke-width="1.5"/>
+<line class="whisker" x1="106.3" y1="355.0" x2="106.3" y2="363.0" stroke-width="1.5"/>
+<line class="whisker" x1="110.1" y1="355.0" x2="110.1" y2="363.0" stroke-width="1.5"/>
+<text class="muted" x="116.1" y="363.0" font-size="11">9.31</text>
+<rect class="debar" x="84" y="368" width="171.3" height="14" rx="2"><title>Debar binary: 65.9 MiB/s (lowest 64.9, highest 66.7)</title></rect>
+<line class="whisker" x1="252.7" y1="375.0" x2="257.3" y2="375.0" stroke-width="1.5"/>
+<line class="whisker" x1="252.7" y1="371.0" x2="252.7" y2="379.0" stroke-width="1.5"/>
+<line class="whisker" x1="257.3" y1="371.0" x2="257.3" y2="379.0" stroke-width="1.5"/>
+<text class="muted" x="263.3" y="379.0" font-size="11">65.9</text>
+<text class="text" x="716" y="371.0" text-anchor="end" font-weight="600">7.1× faster</text>
 </svg>

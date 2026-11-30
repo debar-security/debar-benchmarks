@@ -126,6 +126,18 @@ REPRODUCE_STEPS = """`race/reproduce` reads every commit, digest and the corpus 
 A full rerun of the real corpus on one machine takes many hours (the published run splits the kinds over several runners); `KINDS` picks a subset. `OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on."""
 
 
+def kind_order():
+    order = {}
+    race = Path(__file__).resolve().parent.parent / "race"
+    for name in ("kinds-corpus.tsv", "kinds-synthetic.tsv"):
+        for line in (race / name).read_text(encoding="utf-8").splitlines():
+            order.setdefault(line.split("\t")[0], len(order))
+    return order
+
+
+KIND_ORDER = kind_order()
+
+
 def chart_path(architecture):
     return f"charts/{architecture['architecture']}.svg"
 
@@ -220,7 +232,7 @@ def figures(architecture, threaded=False):
             continue
         reference, debar = ("clamd", "debar_threaded") if threaded else ("reference", "debar")
         rows += [kind_figures(timing, kind["kind"], reference, debar) for kind in shard["kinds"]]
-    return rows or None
+    return sorted(rows, key=lambda row: KIND_ORDER.get(row["kind"], len(KIND_ORDER))) or None
 
 
 def mib(value):
@@ -251,12 +263,14 @@ def verdict(ratio):
 
 
 def machine_line(architecture):
-    shards = shards_of(architecture)
-    if len(shards) == 1:
-        return describe_machine(shards[0]["machine"]) + "."
-    return "\n".join(
-        f"- {', '.join(kind['kind'] for kind in shard['kinds'])}: {describe_machine(shard['machine'])}." for shard in shards
-    )
+    machines = {}
+    for shard in shards_of(architecture):
+        machines.setdefault(describe_machine(shard["machine"]), []).extend(kind["kind"] for kind in shard["kinds"])
+    if len(machines) == 1:
+        description = next(iter(machines))
+        runners = len(shards_of(architecture))
+        return description + (f", one runner per shard of kinds ({runners} runners)." if runners > 1 else ".")
+    return "\n".join(f"- {', '.join(kinds)}: {description}." for description, kinds in machines.items())
 
 
 def describe_machine(machine):
