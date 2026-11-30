@@ -157,9 +157,13 @@ jobs:
           curl --fail --location --silent --show-error --retry 3 --output SHA256SUMS \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus/releases/download/$CORPUS/SHA256SUMS"
           echo "CORPUS_SHA256SUMS_SHA256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_ENV"
-          # shellcheck disable=SC2046
-          python3 -I speed-corpus/corpus.py fetch --version "${CORPUS#v}" --out corpus-files \
-            --kinds $(cut -f1 "$KINDS_FILE")
+          for attempt in 1 2 3; do
+            # shellcheck disable=SC2046
+            python3 -I speed-corpus/corpus.py fetch --version "${CORPUS#v}" --out corpus-files \
+              --kinds $(cut -f1 "$KINDS_FILE") && break
+            [ "$attempt" -lt 3 ] || exit 1
+            echo "corpus fetch attempt $attempt failed, retrying" >&2
+          done
           echo "CORPUS_DIRECTORY=corpus-files" >> "$GITHUB_ENV"
       - name: Write the positive control, files that signatures detect
         run: |
