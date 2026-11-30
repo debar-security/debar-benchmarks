@@ -2,92 +2,106 @@
 
 [Back to the summary](README.md).
 
-> [!WARNING]
-> **Synthetic, not representative.** These results scan small synthetic slices written by Debar's own tests,
-> not real files. They overstate Debar's lead on some kinds (about 3× on tar and PDF). They are published
-> to show the method working; no headline claim rests on them. The race moves to a corpus of real public
-> files ([debar-speed-corpus](https://github.com/debar-security/debar-speed-corpus)) as soon as its first version is released.
-
 ## Latest run, 2026-11-30
 
 ### Provenance
 
 | What | Exactly |
 | --- | --- |
-| Race code | [dce95c4](https://github.com/debar-security/debar-benchmarks/tree/dce95c4ff3af5a81fac1be625ce6fb33a75aac78) |
-| Debar | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e), built in `ghcr.io/mkhanal/debar-toolchain@sha256:66314abde77154874b737df7275bd98d335310ff924edd40d3129a881af3f243` |
-| ClamAV (observer image) | `ghcr.io/mkhanal/debar-clamav-observer@sha256:5f3e8f94c79e014d25d92c33a4782d87551de84a46f0dbe5be1106f54921b829`, [package](https://github.com/debar-security/debar-clamav-harness/pkgs/container/debar-clamav-observer), [built from](https://github.com/debar-security/debar-clamav-harness/blob/90a5ffe8d6c1519dd8a59728e958712888d933e8/observer/Dockerfile) |
+| Race code | [5f6eb3e](https://github.com/debar-security/debar-benchmarks/tree/5f6eb3e6407277f936594c6b58f23fb2751676c3) |
+| Debar | [f54e11e](https://github.com/debar-security/debar/tree/f54e11e73557f958b83835a2bb05b3e508fc0493), built in `ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e` |
+| ClamAV (observer image) | `ghcr.io/debar-security/debar-clamav-observer@sha256:6d0689f9ad6d5f1fcc727537cc1ec9beb53bc86cf1bfd22454ed598b2691c0eb`, [package](https://github.com/debar-security/debar-clamav-harness/pkgs/container/debar-clamav-observer), [built from](https://github.com/debar-security/debar-clamav-harness/blob/95cf2a324f9bcb4ce6ee230fe2c28bf3b60ef263/observer/Dockerfile) |
 | ClamAV version and databases | ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026; bytecode.cvd version 339, 80 signatures, built 11 Sep 2025 08-29 -0400; daily.cvd version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000; main.cvd version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000 |
-| Positive control | [harness fixtures at 90a5ffe](https://github.com/debar-security/debar-clamav-harness/tree/90a5ffe8d6c1519dd8a59728e958712888d933e8/fixtures) |
-| Corpus | [synthetic slices](https://github.com/debar-security/debar/blob/11ea816b352f0e83f97097b5cc5f378c6b891d9e/acceptance/src/scan_speed.rs), written by Debar's `acceptance` crate at the Debar commit |
-| Run | [https://github.com/debar-security/debar-benchmarks/actions/runs/46351687496](https://github.com/debar-security/debar-benchmarks/actions/runs/46351687496) |
+| Positive control | [harness fixtures at 95cf2a3](https://github.com/debar-security/debar-clamav-harness/tree/95cf2a324f9bcb4ce6ee230fe2c28bf3b60ef263/fixtures) |
+| Corpus | [debar-speed-corpus v1](https://github.com/debar-security/debar-speed-corpus/releases/tag/v1) ([source at 71265e6](https://github.com/debar-security/debar-speed-corpus/tree/71265e64cc74ff66b799aa4d05fac4ae02be53bc), [SHA256SUMS](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/SHA256SUMS), sha256 `cfc54730f9b8afbe7dfd5f0212bbd2ff70b696d934570ac868852384a79ebcc3`, fetched with [`corpus.py` at 0d80dcc](https://github.com/debar-security/debar-speed-corpus/blob/0d80dcc33b10a9ce6ed8ee6d3a4ac54ea65d6ccc/corpus.py)) |
+| Run | [https://github.com/debar-security/debar-benchmarks/actions/runs/46453494128](https://github.com/debar-security/debar-benchmarks/actions/runs/46453494128) |
 | Date | 2026-11-30 |
-| Results file | [results/2026-11-30-46351687496.json](results/2026-11-30-46351687496.json) |
-| Observer image digest | `sha256:5f3e8f94c79e014d25d92c33a4782d87551de84a46f0dbe5be1106f54921b829` |
+| Results file | [results/2026-11-30-46453494128.json](results/2026-11-30-46453494128.json) |
+| Observer image digest | `sha256:6d0689f9ad6d5f1fcc727537cc1ec9beb53bc86cf1bfd22454ed598b2691c0eb` |
 
 ### Machine configurations
 
-| | x86_64 | arm64 (aarch64) |
-| --- | --- | --- |
-| Processor | Intel(R) Xeon(R) 6975P-C | Neoverse-N2 |
-| Vendor | GenuineIntel | ARM |
-| Processors (nproc) | 4 | 4 |
-| Cores per socket | 2 | not reported |
-| Threads per core | 2 | 1 |
-| Sockets | 1 | - |
-| Maximum clock, MHz | not reported | not reported |
-| BogoMIPS | 5400.00 | 2000.00 |
-| Memory | 15.3 GiB | 15.6 GiB |
-| Hypervisor | KVM | not reported |
-| Virtualisation | full | not reported |
-| Kernel | 7.0.0-1018-aws | 7.0.0-1020-azure |
-| Runner image | ubuntu24 20261122.23.1 | ubuntu24-arm64 20261122.193.1 |
-| Host operating system | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS |
-| Container operating system | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) |
-| Docker | 28.0.4 | 28.0.4 |
-| Work directory filesystem (corpus, image, databases) | tmpfs | tmpfs |
-| ClamAV temporary files filesystem | tmpfs | tmpfs |
-| Load average at start | 1.74 0.94 0.37 1/315 159 | 1.83 0.85 0.33 1/271 160 |
-| Load average at end | 3.30 3.23 2.37 1/302 25016 | 3.76 3.48 2.55 1/269 28128 |
+| | x86_64: bzip2 | x86_64: zip, mail | x86_64: text, html, pdf, ole2, gzip, ooxml, tar-gzip, tar, system | arm64 (aarch64): bzip2 | arm64 (aarch64): zip, mail | arm64 (aarch64): text, html, pdf, ole2, gzip, ooxml, tar-gzip, tar, system |
+| --- | --- | --- | --- | --- | --- | --- |
+| Processor | Intel(R) Xeon(R) 6975P-C | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | AMD EPYC 9V74 80-Core Processor | Neoverse-N2 | Neoverse-N2 | Neoverse-N2 |
+| Vendor | GenuineIntel | GenuineIntel | AuthenticAMD | ARM | ARM | ARM |
+| Processors (nproc) | 4 | 4 | 4 | 4 | 4 | 4 |
+| Cores per socket | 2 | 2 | 2 | not reported | not reported | not reported |
+| Threads per core | 2 | 2 | 2 | 1 | 1 | 1 |
+| Sockets | 1 | 1 | 1 | - | - | - |
+| Maximum clock, MHz | not reported | 2800.0000 | not reported | not reported | not reported | not reported |
+| BogoMIPS | 5400.00 | 5586.87 | 5192.27 | 2000.00 | 2000.00 | 2000.00 |
+| Memory | 15.3 GiB | 15.6 GiB | 15.6 GiB | 15.6 GiB | 15.6 GiB | 15.6 GiB |
+| Hypervisor | KVM | Microsoft | Microsoft | not reported | not reported | not reported |
+| Virtualisation | full | full | full | not reported | not reported | not reported |
+| Kernel | 7.0.0-1018-aws | 7.0.0-1020-azure | 7.0.0-1020-azure | 7.0.0-1020-azure | 7.0.0-1020-azure | 7.0.0-1020-azure |
+| Runner image | ubuntu24 20261122.23.1 | ubuntu24 20261122.23.1 | ubuntu24 20261122.23.1 | ubuntu24-arm64 20261122.193.1 | ubuntu24-arm64 20261122.193.1 | ubuntu24-arm64 20261122.193.1 |
+| Host operating system | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS | Ubuntu 24.04.5 LTS |
+| Container operating system | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) | Debian GNU/Linux 13 (trixie) |
+| Docker | 28.0.4 | 28.0.4 | 28.0.4 | 28.0.4 | 28.0.4 | 28.0.4 |
+| Work directory filesystem (corpus, image, databases) | tmpfs | tmpfs | tmpfs | tmpfs | tmpfs | tmpfs |
+| ClamAV temporary files filesystem | tmpfs | tmpfs | tmpfs | tmpfs | tmpfs | tmpfs |
+| Load average at start | 1.48 0.82 0.34 1/309 137 | 0.82 0.56 0.28 1/282 179 | 1.51 0.85 0.34 1/295 166 | 1.52 0.71 0.27 1/272 146 | 0.91 0.57 0.28 1/285 170 | 1.16 0.76 0.33 1/270 168 |
+| Load average at end | 2.25 3.08 3.12 1/301 7919 | 3.47 3.13 3.04 1/278 611975 | 3.33 3.15 3.01 1/278 114794 | 2.10 2.99 3.02 1/274 8270 | 3.41 3.16 2.96 1/291 611619 | 3.29 3.09 2.95 1/275 115496 |
 
 ### Test cases
 
-Corpus: [synthetic slices](https://github.com/debar-security/debar/blob/11ea816b352f0e83f97097b5cc5f378c6b891d9e/acceptance/src/scan_speed.rs), written by Debar's `acceptance` crate at the Debar commit.
+Corpus: [debar-speed-corpus v1](https://github.com/debar-security/debar-speed-corpus/releases/tag/v1) ([source at 71265e6](https://github.com/debar-security/debar-speed-corpus/tree/71265e64cc74ff66b799aa4d05fac4ae02be53bc), [SHA256SUMS](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/SHA256SUMS), sha256 `cfc54730f9b8afbe7dfd5f0212bbd2ff70b696d934570ac868852384a79ebcc3`, fetched with [`corpus.py` at 0d80dcc](https://github.com/debar-security/debar-speed-corpus/blob/0d80dcc33b10a9ce6ed8ee6d3a4ac54ea65d6ccc/corpus.py)).
 
 Files as scanned on x86_64:
 
 | Kind | What it holds | Source | Files | Total | Smallest | Largest | Manifest |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| system | programs from /usr/bin of the image Debar is built in | the first 4 MiB of /usr/bin in Debar's toolchain image | 60 | 4.0 MiB | 428 B | 1.2 MiB | generated, no manifest |
-| text | plain text | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| html | HTML pages | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| binary | random bytes, which both scanners type as UTF-16BE text, not as binary data | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| pdf | PDF documents | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| ole2 | OLE2 containers in which neither scanner reaches a stream: typing and the container header only | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| tar | tar archives | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
+| bzip2 | upstream source tarballs, .orig.tar.bz2 | Debian 13 trixie (licence `debian-main`) | 206 | 128.4 MiB | 1.3 KiB | 5.8 MiB | [bzip2.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/bzip2.tsv) |
+| zip | ZIP archives (Deflate) of office documents and PDFs | NapierOne (licence `napierone-ogl`) | 98 | 129.5 MiB | 25.6 KiB | 6.2 MiB | [zip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/zip.tsv) |
+| mail | single email messages, RFC 822, no attachments | Enron email corpus (licence `enron-cmu`), built from source | 50410 | 128.0 MiB | 418 B | 251.4 KiB | [mail.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/mail.tsv) |
+| text | plain-text documents | govdocs1 (licence `govdocs1`) | 579 | 130.4 MiB | 25 B | 6.0 MiB | [text.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/text.tsv) |
+| html | web pages | govdocs1 (licence `govdocs1`) | 2551 | 128.4 MiB | 97 B | 5.4 MiB | [html.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/html.tsv) |
+| pdf | PDF documents | govdocs1 (licence `govdocs1`) | 247 | 129.0 MiB | 2.2 KiB | 6.0 MiB | [pdf.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/pdf.tsv) |
+| ole2 | Word, Excel and PowerPoint 97-2003 documents | govdocs1 (licence `govdocs1`) | 299 | 128.0 MiB | 9.5 KiB | 6.3 MiB | [ole2.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/ole2.tsv) |
+| gzip | gzip files as found on the web | govdocs1 (licence `govdocs1`) | 285 | 128.5 MiB | 1.4 KiB | 6.0 MiB | [gzip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/gzip.tsv) |
+| ooxml | Word, Excel and PowerPoint 2007+ documents | NapierOne (licence `napierone-ogl`) | 217 | 128.1 MiB | 10.1 KiB | 6.4 MiB | [ooxml.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/ooxml.tsv) |
+| tar-gzip | upstream source tarballs, .orig.tar.gz | Debian 13 trixie (licence `debian-main`) | 397 | 128.4 MiB | 2.6 KiB | 4.8 MiB | [tar-gzip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/tar-gzip.tsv) |
+| tar | upstream source tarballs, decompressed | Debian 13 trixie (licence `debian-main`) | 178 | 131.3 MiB | 8.0 KiB | 6.2 MiB | [tar.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/tar.tsv) |
+| system | regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture | buildpack-deps:trixie (licence `debian-binaries`), built from source | 4108 | 128.0 MiB | 7 B | 4.7 MiB | [system.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/system.tsv) |
 
 Files as scanned on arm64 (aarch64):
 
 | Kind | What it holds | Source | Files | Total | Smallest | Largest | Manifest |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| system | programs from /usr/bin of the image Debar is built in | the first 4 MiB of /usr/bin in Debar's toolchain image | 10 | 4.0 MiB | 66.3 KiB | 1.1 MiB | generated, no manifest |
-| text | plain text | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| html | HTML pages | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| binary | random bytes, which both scanners type as UTF-16BE text, not as binary data | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| pdf | PDF documents | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| ole2 | OLE2 containers in which neither scanner reaches a stream: typing and the container header only | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
-| tar | tar archives | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
+| bzip2 | upstream source tarballs, .orig.tar.bz2 | Debian 13 trixie (licence `debian-main`) | 206 | 128.4 MiB | 1.3 KiB | 5.8 MiB | [bzip2.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/bzip2.tsv) |
+| zip | ZIP archives (Deflate) of office documents and PDFs | NapierOne (licence `napierone-ogl`) | 98 | 129.5 MiB | 25.6 KiB | 6.2 MiB | [zip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/zip.tsv) |
+| mail | single email messages, RFC 822, no attachments | Enron email corpus (licence `enron-cmu`), built from source | 50410 | 128.0 MiB | 418 B | 251.4 KiB | [mail.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/mail.tsv) |
+| text | plain-text documents | govdocs1 (licence `govdocs1`) | 579 | 130.4 MiB | 25 B | 6.0 MiB | [text.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/text.tsv) |
+| html | web pages | govdocs1 (licence `govdocs1`) | 2551 | 128.4 MiB | 97 B | 5.4 MiB | [html.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/html.tsv) |
+| pdf | PDF documents | govdocs1 (licence `govdocs1`) | 247 | 129.0 MiB | 2.2 KiB | 6.0 MiB | [pdf.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/pdf.tsv) |
+| ole2 | Word, Excel and PowerPoint 97-2003 documents | govdocs1 (licence `govdocs1`) | 299 | 128.0 MiB | 9.5 KiB | 6.3 MiB | [ole2.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/ole2.tsv) |
+| gzip | gzip files as found on the web | govdocs1 (licence `govdocs1`) | 285 | 128.5 MiB | 1.4 KiB | 6.0 MiB | [gzip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/gzip.tsv) |
+| ooxml | Word, Excel and PowerPoint 2007+ documents | NapierOne (licence `napierone-ogl`) | 217 | 128.1 MiB | 10.1 KiB | 6.4 MiB | [ooxml.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/ooxml.tsv) |
+| tar-gzip | upstream source tarballs, .orig.tar.gz | Debian 13 trixie (licence `debian-main`) | 397 | 128.4 MiB | 2.6 KiB | 4.8 MiB | [tar-gzip.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/tar-gzip.tsv) |
+| tar | upstream source tarballs, decompressed | Debian 13 trixie (licence `debian-main`) | 178 | 131.3 MiB | 8.0 KiB | 6.2 MiB | [tar.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/tar.tsv) |
+| system | regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture | buildpack-deps:trixie (licence `debian-binaries`), built from source | 4108 | 128.0 MiB | 7 B | 4.7 MiB | [system.tsv](https://github.com/debar-security/debar-speed-corpus/releases/download/v1/system.tsv) |
+
+Each source's licence, and why `mail` and `system` are built from their sources rather than redistributed: [the corpus README at 71265e6](https://github.com/debar-security/debar-speed-corpus/blob/71265e64cc74ff66b799aa4d05fac4ae02be53bc/README.md#sources-and-licences).
 
 Both scanners also scan a positive control, files that the databases detect, so a check that both found nothing proves nothing is impossible. Detection check, on each runner:
 
-- x86_64, system, text, html, binary, pdf, ole2, tar: 284 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+- x86_64, bzip2: 238 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
 Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
-- arm64 (aarch64), system, text, html, binary, pdf, ole2, tar: 234 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+- x86_64, zip, mail: 50540 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 26 detection names in all.
+Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
+- x86_64, text, html, pdf, ole2, gzip, ooxml, tar-gzip, tar, system: 8893 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
+- arm64 (aarch64), bzip2: 238 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
+- arm64 (aarch64), zip, mail: 50540 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 26 detection names in all.
+Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
+- arm64 (aarch64), text, html, pdf, ole2, gzip, ooxml, tar-gzip, tar, system: 8893 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
 Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
 
 #### Command lines
 
-Race code: [dce95c4](https://github.com/debar-security/debar-benchmarks/tree/dce95c4ff3af5a81fac1be625ce6fb33a75aac78/race). ClamAV's engine switch file, beside its databases: `ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1` ([parsers-debar-has.cfg](https://github.com/debar-security/debar-benchmarks/blob/dce95c4ff3af5a81fac1be625ce6fb33a75aac78/race/parsers-debar-has.cfg)).
+Race code: [5f6eb3e](https://github.com/debar-security/debar-benchmarks/tree/5f6eb3e6407277f936594c6b58f23fb2751676c3/race). ClamAV's engine switch file, beside its databases: `ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1` ([parsers-debar-has.cfg](https://github.com/debar-security/debar-benchmarks/blob/5f6eb3e6407277f936594c6b58f23fb2751676c3/race/parsers-debar-has.cfg)).
 
 ```sh
 # ClamAV, one thread: the reference options, then the kind's folder named COPIES times
@@ -111,177 +125,211 @@ Median of the rounds, lowest and highest round in brackets. MiB/s is higher-is-b
 
 | Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| text | 8.15 (7.92–8.26) | 59.8 (58.8–60.0) | **7.4× faster** (7.2×–7.4×) |
-| html | 6.55 (6.37–6.64) | 33.7 (33.6–33.8) | **5.2× faster** (5.1×–5.3×) |
-| pdf | 0.63 (0.61–0.65) | 28.5 (28.3–28.7) | **45× faster** (44×–47×) |
-| ole2 | 11.2 (10.7–11.5) | 144 (143–145) | **13× faster** (13×–13×) |
-| tar | 1.19 (1.16–1.22) | 36.3 (36.2–36.4) | **31× faster** (30×–31×) |
-| system | 7.58 (7.41–7.65) | 75.4 (75.0–76.6) | **10× faster** (9.9×–10×) |
-| binary | 9.31 (8.58–10.0) | 65.9 (64.9–66.7) | **7.1× faster** (6.7×–7.6×) |
+| text | 8.07 (7.95–8.09) | 41.2 (41.1–41.6) | **5.1× faster** (5.1×–5.2×) |
+| html | 4.01 (3.52–4.28) | 20.6 (20.2–21.1) | **5.3× faster** (4.8×–5.7×) |
+| pdf | 0.81 (0.78–0.86) | 15.0 (15.0–15.2) | **18× faster** (18×–19×) |
+| ole2 | 2.11 (2.01–2.16) | 44.3 (43.5–44.4) | **21× faster** (20×–22×) |
+| gzip | 1.49 (1.47–1.56) | 13.6 (13.4–13.7) | **9.1× faster** (8.7×–9.3×) |
+| ooxml | 0.75 (0.73–0.76) | 16.4 (16.4–16.5) | **22× faster** (22×–22×) |
+| zip | 0.29 (0.29–0.29) | 5.62 (5.59–5.65) | **19× faster** (19×–19×) |
+| tar-gzip | 0.39 (0.38–0.39) | 3.47 (3.45–3.48) | **9.0× faster** (8.9×–9.2×) |
+| tar | 1.22 (1.16–1.24) | 20.2 (20.2–20.3) | **17× faster** (16×–17×) |
+| bzip2 | 0.29 (0.28–0.29) | 0.11 (0.11–0.11) | **2.5× slower** (2.5×–2.5× slower) |
+| mail | 0.13 (0.13–0.13) | 5.53 (5.50–5.54) | **43× faster** (42×–43×) |
+| system | 2.91 (2.74–3.19) | 34.9 (34.0–36.5) | **12× faster** (11×–13×) |
 
 #### x86_64, 4 threads
 
 | Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| text | 19.0 (19.0–19.2) | 178 (178–179) | **9.4× faster** (9.3×–9.4×) |
-| html | 15.3 (15.3–15.4) | 86.4 (85.7–86.7) | **5.6× faster** (5.6×–5.6×) |
-| pdf | 1.33 (1.30–1.40) | 82.2 (81.3–82.5) | **62× faster** (59×–63×) |
-| ole2 | 26.8 (26.3–27.9) | 405 (401–405) | **15× faster** (15×–15×) |
-| tar | 2.60 (2.55–2.64) | 105 (104–105) | **40× faster** (40×–41×) |
-| system | 18.5 (17.9–19.0) | 217 (216–217) | **12× faster** (11×–12×) |
-| binary | 22.6 (22.0–23.2) | 206 (206–207) | **9.1× faster** (8.9×–9.4×) |
+| text | 19.2 (18.7–19.7) | 112 (111–113) | **5.8× faster** (5.7×–6.0×) |
+| html | 9.97 (9.60–10.2) | 55.5 (55.0–55.9) | **5.6× faster** (5.5×–5.7×) |
+| pdf | 1.88 (1.81–1.94) | 42.8 (41.8–42.9) | **23× faster** (22×–23×) |
+| ole2 | 5.06 (4.61–5.08) | 129 (127–131) | **26× faster** (25×–28×) |
+| gzip | 2.16 (2.04–2.20) | 38.8 (38.2–38.9) | **18× faster** (18×–19×) |
+| ooxml | 1.71 (1.69–1.72) | 45.7 (45.4–45.8) | **27× faster** (27×–27×) |
+| zip | 0.56 (0.56–0.59) | 12.0 (12.0–12.0) | **21× faster** (20×–21×) |
+| tar-gzip | 0.88 (0.86–0.88) | 8.41 (8.38–8.41) | **9.6× faster** (9.5×–9.7×) |
+| tar | 2.70 (2.68–2.74) | 56.1 (56.0–56.5) | **21× faster** (20×–21×) |
+| bzip2 | 0.66 (0.65–0.66) | 0.29 (0.29–0.30) | **2.2× slower** (2.2×–2.3× slower) |
+| mail | 0.24 (0.24–0.24) | 12.3 (12.2–12.4) | **51× faster** (50×–51×) |
+| system | 7.09 (6.96–7.18) | 99.0 (97.9–99.2) | **14× faster** (14×–14×) |
 
 <details><summary>Every round, x86_64</summary>
 
-Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 6.849 s, Debar 0.001 s.
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 6.645 s, Debar 0.001 s.
 
 | Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | system | ClamAV clamscan | 21 | 4242697 | 18.312 |
-| 1 | system | Debar | 189 | 4242697 | 10.194 |
-| 1 | text | ClamAV clamscan | 22 | 4079616 | 17.661 |
-| 1 | text | Debar | 155 | 4079616 | 10.252 |
-| 1 | html | ClamAV clamscan | 17 | 4079616 | 17.230 |
-| 1 | html | Debar | 87 | 4079616 | 10.088 |
-| 1 | binary | ClamAV clamscan | 25 | 4079616 | 18.189 |
-| 1 | binary | Debar | 171 | 4079616 | 10.257 |
-| 1 | pdf | ClamAV clamscan | 2 | 4079616 | 19.686 |
-| 1 | pdf | Debar | 74 | 4079616 | 10.159 |
-| 1 | ole2 | ClamAV clamscan | 29 | 4079616 | 16.769 |
-| 1 | ole2 | Debar | 372 | 4079616 | 10.022 |
-| 1 | tar | ClamAV clamscan | 3 | 4079616 | 16.449 |
-| 1 | tar | Debar | 93 | 4079616 | 9.958 |
-| 2 | system | Debar | 189 | 4242697 | 10.142 |
-| 2 | system | ClamAV clamscan | 21 | 4242697 | 18.159 |
-| 2 | text | Debar | 155 | 4079616 | 10.053 |
-| 2 | text | ClamAV clamscan | 22 | 4079616 | 17.353 |
-| 2 | html | Debar | 87 | 4079616 | 10.035 |
-| 2 | html | ClamAV clamscan | 17 | 4079616 | 16.954 |
-| 2 | binary | Debar | 171 | 4079616 | 10.081 |
-| 2 | binary | ClamAV clamscan | 25 | 4079616 | 17.314 |
-| 2 | pdf | Debar | 74 | 4079616 | 10.092 |
-| 2 | pdf | ClamAV clamscan | 2 | 4079616 | 18.805 |
-| 2 | ole2 | Debar | 372 | 4079616 | 10.118 |
-| 2 | ole2 | ClamAV clamscan | 29 | 4079616 | 16.890 |
-| 2 | tar | Debar | 93 | 4079616 | 9.968 |
-| 2 | tar | ClamAV clamscan | 3 | 4079616 | 16.658 |
-| 3 | system | ClamAV clamscan | 21 | 4242697 | 17.958 |
-| 3 | system | Debar | 189 | 4242697 | 9.989 |
-| 3 | text | ClamAV clamscan | 22 | 4079616 | 17.342 |
-| 3 | text | Debar | 155 | 4079616 | 10.098 |
-| 3 | html | ClamAV clamscan | 17 | 4079616 | 16.809 |
-| 3 | html | Debar | 87 | 4079616 | 10.053 |
-| 3 | binary | ClamAV clamscan | 25 | 4079616 | 17.297 |
-| 3 | binary | Debar | 171 | 4079616 | 10.099 |
-| 3 | pdf | ClamAV clamscan | 2 | 4079616 | 19.213 |
-| 3 | pdf | Debar | 74 | 4079616 | 10.156 |
-| 3 | ole2 | ClamAV clamscan | 29 | 4079616 | 17.393 |
-| 3 | ole2 | Debar | 372 | 4079616 | 10.074 |
-| 3 | tar | ClamAV clamscan | 3 | 4079616 | 16.505 |
-| 3 | tar | Debar | 93 | 4079616 | 9.984 |
-| 4 | system | Debar | 189 | 4242697 | 10.144 |
-| 4 | system | ClamAV clamscan | 21 | 4242697 | 18.060 |
-| 4 | text | Debar | 155 | 4079616 | 10.075 |
-| 4 | text | ClamAV clamscan | 22 | 4079616 | 17.208 |
-| 4 | html | Debar | 87 | 4079616 | 10.014 |
-| 4 | html | ClamAV clamscan | 17 | 4079616 | 17.117 |
-| 4 | binary | Debar | 171 | 4079616 | 10.098 |
-| 4 | binary | ClamAV clamscan | 25 | 4079616 | 16.948 |
-| 4 | pdf | Debar | 74 | 4079616 | 10.059 |
-| 4 | pdf | ClamAV clamscan | 2 | 4079616 | 19.250 |
-| 4 | ole2 | Debar | 372 | 4079616 | 10.003 |
-| 4 | ole2 | ClamAV clamscan | 29 | 4079616 | 17.250 |
-| 4 | tar | Debar | 93 | 4079616 | 9.949 |
-| 4 | tar | ClamAV clamscan | 3 | 4079616 | 16.883 |
-| 5 | system | ClamAV clamscan | 21 | 4242697 | 18.047 |
-| 5 | system | Debar | 189 | 4242697 | 10.179 |
-| 5 | text | ClamAV clamscan | 22 | 4079616 | 17.378 |
-| 5 | text | Debar | 155 | 4079616 | 10.092 |
-| 5 | html | ClamAV clamscan | 17 | 4079616 | 16.825 |
-| 5 | html | Debar | 87 | 4079616 | 10.011 |
-| 5 | binary | ClamAV clamscan | 25 | 4079616 | 16.556 |
-| 5 | binary | Debar | 171 | 4079616 | 9.983 |
-| 5 | pdf | ClamAV clamscan | 2 | 4079616 | 18.822 |
-| 5 | pdf | Debar | 74 | 4079616 | 10.040 |
-| 5 | ole2 | ClamAV clamscan | 29 | 4079616 | 16.639 |
-| 5 | ole2 | Debar | 372 | 4079616 | 10.015 |
-| 5 | tar | ClamAV clamscan | 3 | 4079616 | 16.916 |
-| 5 | tar | Debar | 93 | 4079616 | 9.960 |
+| 1 | bzip2 | ClamAV clamscan | 1 | 134630997 | 455.036 |
+| 1 | bzip2 | Debar | 1 | 134630997 | 1125.381 |
+| 2 | bzip2 | Debar | 1 | 134630997 | 1118.950 |
+| 2 | bzip2 | ClamAV clamscan | 1 | 134630997 | 461.632 |
+| 3 | bzip2 | ClamAV clamscan | 1 | 134630997 | 456.704 |
+| 3 | bzip2 | Debar | 1 | 134630997 | 1122.549 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 8.136 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | zip | ClamAV clamscan | 1 | 135809906 | 449.480 |
+| 1 | zip | Debar | 1 | 135809906 | 23.186 |
+| 1 | mail | ClamAV clamscan | 1 | 134218107 | 990.577 |
+| 1 | mail | Debar | 1 | 134218107 | 23.163 |
+| 2 | zip | Debar | 1 | 135809906 | 22.941 |
+| 2 | zip | ClamAV clamscan | 1 | 135809906 | 450.720 |
+| 2 | mail | Debar | 1 | 134218107 | 23.273 |
+| 2 | mail | ClamAV clamscan | 1 | 134218107 | 1002.184 |
+| 3 | zip | ClamAV clamscan | 1 | 135809906 | 453.316 |
+| 3 | zip | Debar | 1 | 135809906 | 23.034 |
+| 3 | mail | ClamAV clamscan | 1 | 134218107 | 1010.671 |
+| 3 | mail | Debar | 1 | 134218107 | 23.095 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 7.142 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | text | ClamAV clamscan | 1 | 136714813 | 23.257 |
+| 1 | text | Debar | 4 | 136714813 | 12.534 |
+| 1 | html | ClamAV clamscan | 1 | 134606187 | 39.178 |
+| 1 | html | Debar | 2 | 134606187 | 12.176 |
+| 1 | pdf | ClamAV clamscan | 1 | 135291123 | 157.303 |
+| 1 | pdf | Debar | 2 | 135291123 | 16.981 |
+| 1 | ole2 | ClamAV clamscan | 1 | 134239741 | 66.360 |
+| 1 | ole2 | Debar | 4 | 134239741 | 11.560 |
+| 1 | gzip | ClamAV clamscan | 1 | 134734357 | 89.736 |
+| 1 | gzip | Debar | 2 | 134734357 | 18.903 |
+| 1 | ooxml | ClamAV clamscan | 1 | 134306773 | 175.361 |
+| 1 | ooxml | Debar | 2 | 134306773 | 15.630 |
+| 1 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 339.893 |
+| 1 | tar-gzip | Debar | 1 | 134639571 | 36.950 |
+| 1 | tar | ClamAV clamscan | 1 | 137692672 | 113.274 |
+| 1 | tar | Debar | 2 | 137692672 | 12.914 |
+| 1 | system | ClamAV clamscan | 1 | 134267211 | 47.335 |
+| 1 | system | Debar | 3 | 134267211 | 10.526 |
+| 2 | text | Debar | 4 | 136714813 | 12.652 |
+| 2 | text | ClamAV clamscan | 1 | 136714813 | 23.293 |
+| 2 | html | Debar | 2 | 134606187 | 12.690 |
+| 2 | html | ClamAV clamscan | 1 | 134606187 | 43.619 |
+| 2 | pdf | Debar | 2 | 135291123 | 17.209 |
+| 2 | pdf | ClamAV clamscan | 1 | 135291123 | 173.127 |
+| 2 | ole2 | Debar | 4 | 134239741 | 11.763 |
+| 2 | ole2 | ClamAV clamscan | 1 | 134239741 | 67.806 |
+| 2 | gzip | Debar | 2 | 134734357 | 18.697 |
+| 2 | gzip | ClamAV clamscan | 1 | 134734357 | 93.647 |
+| 2 | ooxml | Debar | 2 | 134306773 | 15.652 |
+| 2 | ooxml | ClamAV clamscan | 1 | 134306773 | 182.467 |
+| 2 | tar-gzip | Debar | 1 | 134639571 | 36.963 |
+| 2 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 346.001 |
+| 2 | tar | Debar | 2 | 137692672 | 12.978 |
+| 2 | tar | ClamAV clamscan | 1 | 137692672 | 115.120 |
+| 2 | system | Debar | 3 | 134267211 | 11.292 |
+| 2 | system | ClamAV clamscan | 1 | 134267211 | 51.187 |
+| 3 | text | ClamAV clamscan | 1 | 136714813 | 23.552 |
+| 3 | text | Debar | 4 | 136714813 | 12.704 |
+| 3 | html | ClamAV clamscan | 1 | 134606187 | 37.102 |
+| 3 | html | Debar | 2 | 134606187 | 12.440 |
+| 3 | pdf | ClamAV clamscan | 1 | 135291123 | 165.642 |
+| 3 | pdf | Debar | 2 | 135291123 | 17.148 |
+| 3 | ole2 | ClamAV clamscan | 1 | 134239741 | 70.939 |
+| 3 | ole2 | Debar | 4 | 134239741 | 11.532 |
+| 3 | gzip | ClamAV clamscan | 1 | 134734357 | 94.388 |
+| 3 | gzip | Debar | 2 | 134734357 | 19.165 |
+| 3 | ooxml | ClamAV clamscan | 1 | 134306773 | 177.150 |
+| 3 | ooxml | Debar | 2 | 134306773 | 15.536 |
+| 3 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 337.083 |
+| 3 | tar-gzip | Debar | 1 | 134639571 | 37.249 |
+| 3 | tar | ClamAV clamscan | 1 | 137692672 | 120.004 |
+| 3 | tar | Debar | 2 | 137692672 | 12.991 |
+| 3 | system | ClamAV clamscan | 1 | 134267211 | 53.841 |
+| 3 | system | Debar | 3 | 134267211 | 10.993 |
 
 Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.003 s, Debar 0.001 s.
 
 | Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | system | ClamAV clamd | 48 | 4242697 | 10.390 |
-| 1 | system | Debar | 537 | 4242697 | 10.036 |
-| 1 | text | ClamAV clamd | 49 | 4079616 | 10.013 |
-| 1 | text | Debar | 455 | 4079616 | 9.927 |
-| 1 | html | ClamAV clamd | 39 | 4079616 | 9.891 |
-| 1 | html | Debar | 221 | 4079616 | 9.924 |
-| 1 | binary | ClamAV clamd | 57 | 4079616 | 9.799 |
-| 1 | binary | Debar | 529 | 4079616 | 9.969 |
-| 1 | pdf | ClamAV clamd | 3 | 4079616 | 8.737 |
-| 1 | pdf | Debar | 209 | 4079616 | 9.887 |
-| 1 | ole2 | ClamAV clamd | 67 | 4079616 | 9.755 |
-| 1 | ole2 | Debar | 1038 | 4079616 | 9.965 |
-| 1 | tar | ClamAV clamd | 7 | 4079616 | 10.466 |
-| 1 | tar | Debar | 268 | 4079616 | 9.897 |
-| 2 | system | Debar | 537 | 4242697 | 10.065 |
-| 2 | system | ClamAV clamd | 48 | 4242697 | 10.697 |
-| 2 | text | Debar | 455 | 4079616 | 9.936 |
-| 2 | text | ClamAV clamd | 49 | 4079616 | 10.051 |
-| 2 | html | Debar | 221 | 4079616 | 10.035 |
-| 2 | html | ClamAV clamd | 39 | 4079616 | 9.912 |
-| 2 | binary | Debar | 529 | 4079616 | 9.996 |
-| 2 | binary | ClamAV clamd | 57 | 4079616 | 10.098 |
-| 2 | pdf | Debar | 209 | 4079616 | 10.002 |
-| 2 | pdf | ClamAV clamd | 3 | 4079616 | 8.979 |
-| 2 | ole2 | Debar | 1038 | 4079616 | 10.075 |
-| 2 | ole2 | ClamAV clamd | 67 | 4079616 | 9.712 |
-| 2 | tar | Debar | 268 | 4079616 | 9.984 |
-| 2 | tar | ClamAV clamd | 7 | 4079616 | 10.453 |
-| 3 | system | ClamAV clamd | 48 | 4242697 | 10.846 |
-| 3 | system | Debar | 537 | 4242697 | 10.026 |
-| 3 | text | ClamAV clamd | 49 | 4079616 | 9.993 |
-| 3 | text | Debar | 455 | 4079616 | 9.939 |
-| 3 | html | ClamAV clamd | 39 | 4079616 | 9.892 |
-| 3 | html | Debar | 221 | 4079616 | 9.980 |
-| 3 | binary | ClamAV clamd | 57 | 4079616 | 9.816 |
-| 3 | binary | Debar | 529 | 4079616 | 9.958 |
-| 3 | pdf | ClamAV clamd | 3 | 4079616 | 8.767 |
-| 3 | pdf | Debar | 209 | 4079616 | 9.890 |
-| 3 | ole2 | ClamAV clamd | 67 | 4079616 | 9.358 |
-| 3 | ole2 | Debar | 1038 | 4079616 | 9.982 |
-| 3 | tar | ClamAV clamd | 7 | 4079616 | 10.496 |
-| 3 | tar | Debar | 268 | 4079616 | 9.943 |
-| 4 | system | Debar | 537 | 4242697 | 10.030 |
-| 4 | system | ClamAV clamd | 48 | 4242697 | 10.486 |
-| 4 | text | Debar | 455 | 4079616 | 9.902 |
-| 4 | text | ClamAV clamd | 49 | 4079616 | 10.025 |
-| 4 | html | Debar | 221 | 4079616 | 9.950 |
-| 4 | html | ClamAV clamd | 39 | 4079616 | 9.892 |
-| 4 | binary | Debar | 529 | 4079616 | 10.002 |
-| 4 | binary | ClamAV clamd | 57 | 4079616 | 9.662 |
-| 4 | pdf | Debar | 209 | 4079616 | 9.939 |
-| 4 | pdf | ClamAV clamd | 3 | 4079616 | 8.861 |
-| 4 | ole2 | Debar | 1038 | 4079616 | 9.980 |
-| 4 | ole2 | ClamAV clamd | 67 | 4079616 | 9.906 |
-| 4 | tar | Debar | 268 | 4079616 | 9.921 |
-| 4 | tar | ClamAV clamd | 7 | 4079616 | 10.315 |
-| 5 | system | ClamAV clamd | 48 | 4242697 | 10.206 |
-| 5 | system | Debar | 537 | 4242697 | 10.005 |
-| 5 | text | ClamAV clamd | 49 | 4079616 | 9.922 |
-| 5 | text | Debar | 455 | 4079616 | 9.920 |
-| 5 | html | ClamAV clamd | 39 | 4079616 | 9.870 |
-| 5 | html | Debar | 221 | 4079616 | 9.958 |
-| 5 | binary | ClamAV clamd | 57 | 4079616 | 9.547 |
-| 5 | binary | Debar | 529 | 4079616 | 9.938 |
-| 5 | pdf | ClamAV clamd | 3 | 4079616 | 8.342 |
-| 5 | pdf | Debar | 209 | 4079616 | 9.863 |
-| 5 | ole2 | ClamAV clamd | 67 | 4079616 | 9.592 |
-| 5 | ole2 | Debar | 1038 | 4079616 | 10.035 |
-| 5 | tar | ClamAV clamd | 7 | 4079616 | 10.678 |
-| 5 | tar | Debar | 268 | 4079616 | 9.914 |
+| 1 | bzip2 | ClamAV clamd | 1 | 134630997 | 198.462 |
+| 1 | bzip2 | Debar | 1 | 134630997 | 436.113 |
+| 2 | bzip2 | Debar | 1 | 134630997 | 436.654 |
+| 2 | bzip2 | ClamAV clamd | 1 | 134630997 | 193.110 |
+| 3 | bzip2 | ClamAV clamd | 1 | 134630997 | 193.190 |
+| 3 | bzip2 | Debar | 1 | 134630997 | 431.709 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.004 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | zip | ClamAV clamd | 1 | 135809906 | 218.474 |
+| 1 | zip | Debar | 1 | 135809906 | 10.814 |
+| 1 | mail | ClamAV clamd | 1 | 134218107 | 525.619 |
+| 1 | mail | Debar | 2 | 134218107 | 20.913 |
+| 2 | zip | Debar | 1 | 135809906 | 10.818 |
+| 2 | zip | ClamAV clamd | 1 | 135809906 | 230.905 |
+| 2 | mail | Debar | 2 | 134218107 | 20.818 |
+| 2 | mail | ClamAV clamd | 1 | 134218107 | 527.087 |
+| 3 | zip | ClamAV clamd | 1 | 135809906 | 231.971 |
+| 3 | zip | Debar | 1 | 135809906 | 10.834 |
+| 3 | mail | ClamAV clamd | 1 | 134218107 | 530.562 |
+| 3 | mail | Debar | 2 | 134218107 | 20.703 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.004 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | text | ClamAV clamd | 2 | 136714813 | 13.270 |
+| 1 | text | Debar | 9 | 136714813 | 10.424 |
+| 1 | html | ClamAV clamd | 1 | 134606187 | 12.541 |
+| 1 | html | Debar | 5 | 134606187 | 11.484 |
+| 1 | pdf | ClamAV clamd | 1 | 135291123 | 66.386 |
+| 1 | pdf | Debar | 4 | 135291123 | 12.051 |
+| 1 | ole2 | ClamAV clamd | 1 | 134239741 | 25.222 |
+| 1 | ole2 | Debar | 11 | 134239741 | 10.754 |
+| 1 | gzip | ClamAV clamd | 1 | 134734357 | 59.460 |
+| 1 | gzip | Debar | 3 | 134734357 | 9.936 |
+| 1 | ooxml | ClamAV clamd | 1 | 134306773 | 75.013 |
+| 1 | ooxml | Debar | 4 | 134306773 | 11.206 |
+| 1 | tar-gzip | ClamAV clamd | 1 | 134639571 | 145.954 |
+| 1 | tar-gzip | Debar | 1 | 134639571 | 15.277 |
+| 1 | tar | ClamAV clamd | 1 | 137692672 | 49.059 |
+| 1 | tar | Debar | 5 | 137692672 | 11.721 |
+| 1 | system | ClamAV clamd | 1 | 134267211 | 18.393 |
+| 1 | system | Debar | 8 | 134267211 | 10.464 |
+| 2 | text | Debar | 9 | 136714813 | 10.548 |
+| 2 | text | ClamAV clamd | 2 | 136714813 | 13.975 |
+| 2 | html | Debar | 5 | 134606187 | 11.665 |
+| 2 | html | ClamAV clamd | 1 | 134606187 | 13.374 |
+| 2 | pdf | Debar | 4 | 135291123 | 12.347 |
+| 2 | pdf | ClamAV clamd | 1 | 135291123 | 71.324 |
+| 2 | ole2 | Debar | 11 | 134239741 | 11.091 |
+| 2 | ole2 | ClamAV clamd | 1 | 134239741 | 27.746 |
+| 2 | gzip | Debar | 3 | 134734357 | 10.100 |
+| 2 | gzip | ClamAV clamd | 1 | 134734357 | 63.086 |
+| 2 | ooxml | Debar | 4 | 134306773 | 11.276 |
+| 2 | ooxml | ClamAV clamd | 1 | 134306773 | 75.578 |
+| 2 | tar-gzip | Debar | 1 | 134639571 | 15.277 |
+| 2 | tar-gzip | ClamAV clamd | 1 | 134639571 | 148.708 |
+| 2 | tar | Debar | 5 | 137692672 | 11.700 |
+| 2 | tar | ClamAV clamd | 1 | 137692672 | 47.867 |
+| 2 | system | Debar | 8 | 134267211 | 10.328 |
+| 2 | system | ClamAV clamd | 1 | 134267211 | 17.829 |
+| 3 | text | ClamAV clamd | 2 | 136714813 | 13.558 |
+| 3 | text | Debar | 9 | 136714813 | 10.522 |
+| 3 | html | ClamAV clamd | 1 | 134606187 | 12.877 |
+| 3 | html | Debar | 5 | 134606187 | 11.564 |
+| 3 | pdf | ClamAV clamd | 1 | 135291123 | 68.812 |
+| 3 | pdf | Debar | 4 | 135291123 | 12.041 |
+| 3 | ole2 | ClamAV clamd | 1 | 134239741 | 25.297 |
+| 3 | ole2 | Debar | 11 | 134239741 | 10.925 |
+| 3 | gzip | ClamAV clamd | 1 | 134734357 | 58.452 |
+| 3 | gzip | Debar | 3 | 134734357 | 9.919 |
+| 3 | ooxml | ClamAV clamd | 1 | 134306773 | 74.625 |
+| 3 | ooxml | Debar | 4 | 134306773 | 11.200 |
+| 3 | tar-gzip | ClamAV clamd | 1 | 134639571 | 145.227 |
+| 3 | tar-gzip | Debar | 1 | 134639571 | 15.331 |
+| 3 | tar | ClamAV clamd | 1 | 137692672 | 48.685 |
+| 3 | tar | Debar | 5 | 137692672 | 11.618 |
+| 3 | system | ClamAV clamd | 1 | 134267211 | 18.065 |
+| 3 | system | Debar | 8 | 134267211 | 10.351 |
 
 </details>
 
@@ -291,203 +339,237 @@ Median start and database load, over an empty folder, subtracted from every roun
 
 | Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| text | 6.80 (6.48–7.13) | 63.0 (62.8–63.4) | **9.3× faster** (8.9×–9.7×) |
-| html | 4.64 (4.59–4.96) | 26.3 (26.2–26.7) | **5.7× faster** (5.4×–5.7×) |
-| pdf | 0.50 (0.47–0.50) | 24.4 (23.8–24.9) | **49× faster** (48×–52×) |
-| ole2 | 9.66 (8.64–10.2) | 128 (124–130) | **13× faster** (13×–14×) |
-| tar | 0.92 (0.87–0.94) | 32.3 (32.2–32.6) | **35× faster** (35×–37×) |
-| system | 12.4 (12.0–13.4) | 107 (105–109) | **8.7× faster** (8.0×–8.8×) |
-| binary | 7.60 (7.19–8.23) | 69.9 (69.1–72.0) | **9.1× faster** (8.7×–9.7×) |
+| text | 6.69 (6.13–6.89) | 42.2 (41.3–42.3) | **6.3× faster** (6.1×–6.7×) |
+| html | 2.87 (2.72–2.99) | 18.3 (18.1–18.5) | **6.4× faster** (6.2×–6.7×) |
+| pdf | 0.62 (0.59–0.63) | 14.9 (14.4–15.0) | **24× faster** (24×–24×) |
+| ole2 | 1.62 (1.59–1.64) | 45.9 (45.1–46.4) | **28× faster** (28×–28×) |
+| gzip | 1.14 (1.10–1.16) | 13.6 (13.5–13.9) | **12× faster** (12×–12×) |
+| ooxml | 0.59 (0.59–0.62) | 15.9 (15.7–16.1) | **26× faster** (26×–27×) |
+| zip | 0.30 (0.30–0.31) | 6.44 (6.35–6.51) | **21× faster** (21×–21×) |
+| tar-gzip | 0.27 (0.27–0.28) | 3.14 (3.13–3.15) | **11× faster** (11×–12×) |
+| tar | 0.87 (0.84–0.90) | 19.7 (19.6–19.8) | **23× faster** (22×–23×) |
+| bzip2 | 0.21 (0.20–0.21) | 0.11 (0.10–0.11) | **2.0× slower** (1.9×–2.0× slower) |
+| mail | 0.13 (0.13–0.13) | 5.89 (5.88–5.98) | **46× faster** (45×–46×) |
+| system | 2.23 (2.23–2.31) | 35.1 (33.9–35.5) | **15× faster** (15×–16×) |
 
 #### arm64 (aarch64), 4 threads
 
 | Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| text | 18.7 (17.9–19.7) | 244 (241–247) | **13× faster** (13×–13×) |
-| html | 13.2 (12.7–13.7) | 98.9 (98.7–101) | **7.5× faster** (7.4×–7.7×) |
-| pdf | 1.14 (1.12–1.17) | 80.4 (79.6–82.3) | **70× faster** (70×–72×) |
-| ole2 | 24.6 (23.8–26.0) | 460 (448–476) | **19× faster** (18×–19×) |
-| tar | 2.21 (1.99–2.28) | 108 (103–113) | **51× faster** (49×–52×) |
-| system | 32.6 (32.0–37.4) | 392 (387–417) | **12× faster** (11×–12×) |
-| binary | 20.6 (20.2–22.4) | 266 (257–273) | **13× faster** (12×–13×) |
+| text | 19.0 (18.7–19.4) | 160 (159–162) | **8.5× faster** (8.3×–8.5×) |
+| html | 8.15 (8.00–8.34) | 68.4 (68.3–69.3) | **8.4× faster** (8.3×–8.6×) |
+| pdf | 1.66 (1.63–1.76) | 52.5 (51.4–54.2) | **31× faster** (31×–32×) |
+| ole2 | 4.37 (4.17–4.50) | 171 (169–172) | **39× faster** (38×–41×) |
+| gzip | 1.53 (1.52–1.53) | 53.2 (52.7–53.4) | **35× faster** (34×–35×) |
+| ooxml | 1.72 (1.71–1.75) | 59.7 (59.7–59.8) | **35× faster** (34×–35×) |
+| zip | 0.85 (0.85–0.86) | 22.3 (22.2–22.4) | **26× faster** (26×–26×) |
+| tar-gzip | 0.79 (0.76–0.79) | 9.31 (9.21–9.37) | **12× faster** (12×–12×) |
+| tar | 2.41 (2.29–2.51) | 72.1 (70.4–72.2) | **30× faster** (29×–31×) |
+| bzip2 | 0.60 (0.60–0.61) | 0.34 (0.34–0.34) | **1.8× slower** (1.8×–1.8× slower) |
+| mail | 0.38 (0.37–0.38) | 21.8 (21.6–21.9) | **58× faster** (57×–58×) |
+| system | 6.27 (5.85–6.34) | 129 (126–130) | **21× faster** (20×–22×) |
 
 <details><summary>Every round, arm64 (aarch64)</summary>
 
-Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 7.412 s, Debar 0.001 s.
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 7.250 s, Debar 0.001 s.
 
 | Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | system | ClamAV clamscan | 29 | 4239464 | 16.168 |
-| 1 | system | Debar | 260 | 4239464 | 9.842 |
-| 1 | text | ClamAV clamscan | 18 | 4079616 | 17.714 |
-| 1 | text | Debar | 162 | 4079616 | 10.011 |
-| 1 | html | ClamAV clamscan | 12 | 4079616 | 17.223 |
-| 1 | html | Debar | 68 | 4079616 | 10.116 |
-| 1 | binary | ClamAV clamscan | 21 | 4079616 | 17.641 |
-| 1 | binary | Debar | 183 | 4079616 | 10.285 |
-| 1 | pdf | ClamAV clamscan | 2 | 4079616 | 22.901 |
-| 1 | pdf | Debar | 62 | 4079616 | 9.688 |
-| 1 | ole2 | ClamAV clamscan | 27 | 4079616 | 17.661 |
-| 1 | ole2 | Debar | 336 | 4079616 | 10.177 |
-| 1 | tar | ClamAV clamscan | 3 | 4079616 | 20.094 |
-| 1 | tar | Debar | 84 | 4079616 | 10.159 |
-| 2 | system | Debar | 260 | 4239464 | 9.679 |
-| 2 | system | ClamAV clamscan | 29 | 4239464 | 16.394 |
-| 2 | text | Debar | 162 | 4079616 | 9.948 |
-| 2 | text | ClamAV clamscan | 18 | 4079616 | 17.238 |
-| 2 | html | Debar | 68 | 4079616 | 9.903 |
-| 2 | html | ClamAV clamscan | 12 | 4079616 | 16.833 |
-| 2 | binary | Debar | 183 | 4079616 | 9.888 |
-| 2 | binary | ClamAV clamscan | 21 | 4079616 | 17.336 |
-| 2 | pdf | Debar | 62 | 4079616 | 9.999 |
-| 2 | pdf | ClamAV clamscan | 2 | 4079616 | 23.293 |
-| 2 | ole2 | Debar | 336 | 4079616 | 10.026 |
-| 2 | ole2 | ClamAV clamscan | 27 | 4079616 | 17.982 |
-| 2 | tar | Debar | 84 | 4079616 | 10.062 |
-| 2 | tar | ClamAV clamscan | 3 | 4079616 | 19.865 |
-| 3 | system | ClamAV clamscan | 29 | 4239464 | 17.027 |
-| 3 | system | Debar | 260 | 4239464 | 9.830 |
-| 3 | text | ClamAV clamscan | 18 | 4079616 | 17.629 |
-| 3 | text | Debar | 162 | 4079616 | 10.000 |
-| 3 | html | ClamAV clamscan | 12 | 4079616 | 17.480 |
-| 3 | html | Debar | 68 | 4079616 | 10.071 |
-| 3 | binary | ClamAV clamscan | 21 | 4079616 | 18.227 |
-| 3 | binary | Debar | 183 | 4079616 | 10.055 |
-| 3 | pdf | ClamAV clamscan | 2 | 4079616 | 22.977 |
-| 3 | pdf | Debar | 62 | 4079616 | 9.794 |
-| 3 | ole2 | ClamAV clamscan | 27 | 4079616 | 18.715 |
-| 3 | ole2 | Debar | 336 | 4079616 | 10.363 |
-| 3 | tar | ClamAV clamscan | 3 | 4079616 | 20.355 |
-| 3 | tar | Debar | 84 | 4079616 | 10.127 |
-| 4 | system | Debar | 260 | 4239464 | 9.782 |
-| 4 | system | ClamAV clamscan | 29 | 4239464 | 16.891 |
-| 4 | text | Debar | 162 | 4079616 | 9.976 |
-| 4 | text | ClamAV clamscan | 18 | 4079616 | 17.857 |
-| 4 | html | Debar | 68 | 4079616 | 10.017 |
-| 4 | html | ClamAV clamscan | 12 | 4079616 | 17.539 |
-| 4 | binary | Debar | 183 | 4079616 | 10.191 |
-| 4 | binary | ClamAV clamscan | 21 | 4079616 | 18.775 |
-| 4 | pdf | Debar | 62 | 4079616 | 10.121 |
-| 4 | pdf | ClamAV clamscan | 2 | 4079616 | 23.130 |
-| 4 | ole2 | Debar | 336 | 4079616 | 10.102 |
-| 4 | ole2 | ClamAV clamscan | 27 | 4079616 | 18.290 |
-| 4 | tar | Debar | 84 | 4079616 | 10.012 |
-| 4 | tar | ClamAV clamscan | 3 | 4079616 | 19.903 |
-| 5 | system | ClamAV clamscan | 29 | 4239464 | 17.150 |
-| 5 | system | Debar | 260 | 4239464 | 10.000 |
-| 5 | text | ClamAV clamscan | 18 | 4079616 | 18.218 |
-| 5 | text | Debar | 162 | 4079616 | 10.041 |
-| 5 | html | ClamAV clamscan | 12 | 4079616 | 17.583 |
-| 5 | html | Debar | 68 | 4079616 | 10.081 |
-| 5 | binary | ClamAV clamscan | 21 | 4079616 | 18.158 |
-| 5 | binary | Debar | 183 | 4079616 | 10.307 |
-| 5 | pdf | ClamAV clamscan | 2 | 4079616 | 24.113 |
-| 5 | pdf | Debar | 62 | 4079616 | 9.894 |
-| 5 | ole2 | ClamAV clamscan | 27 | 4079616 | 19.573 |
-| 5 | ole2 | Debar | 336 | 4079616 | 10.521 |
-| 5 | tar | ClamAV clamscan | 3 | 4079616 | 20.829 |
-| 5 | tar | Debar | 84 | 4079616 | 10.108 |
+| 1 | bzip2 | ClamAV clamscan | 1 | 134630997 | 634.523 |
+| 1 | bzip2 | Debar | 1 | 134630997 | 1244.564 |
+| 2 | bzip2 | Debar | 1 | 134630997 | 1158.969 |
+| 2 | bzip2 | ClamAV clamscan | 1 | 134630997 | 618.800 |
+| 3 | bzip2 | ClamAV clamscan | 1 | 134630997 | 613.422 |
+| 3 | bzip2 | Debar | 1 | 134630997 | 1200.185 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 6.908 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | zip | ClamAV clamscan | 1 | 135809906 | 438.988 |
+| 1 | zip | Debar | 1 | 135809906 | 20.116 |
+| 1 | mail | ClamAV clamscan | 1 | 134218107 | 987.673 |
+| 1 | mail | Debar | 1 | 134218107 | 21.752 |
+| 2 | zip | Debar | 1 | 135809906 | 19.886 |
+| 2 | zip | ClamAV clamscan | 1 | 135809906 | 428.385 |
+| 2 | mail | Debar | 1 | 134218107 | 21.400 |
+| 2 | mail | ClamAV clamscan | 1 | 134218107 | 996.170 |
+| 3 | zip | ClamAV clamscan | 1 | 135809906 | 437.033 |
+| 3 | zip | Debar | 1 | 135809906 | 20.391 |
+| 3 | mail | ClamAV clamscan | 1 | 134218107 | 1015.120 |
+| 3 | mail | Debar | 1 | 134218107 | 21.727 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamscan 7.234 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | text | ClamAV clamscan | 1 | 136714813 | 26.731 |
+| 1 | text | Debar | 4 | 136714813 | 12.363 |
+| 1 | html | ClamAV clamscan | 1 | 134606187 | 51.910 |
+| 1 | html | Debar | 2 | 134606187 | 14.015 |
+| 1 | pdf | ClamAV clamscan | 1 | 135291123 | 214.603 |
+| 1 | pdf | Debar | 2 | 135291123 | 17.248 |
+| 1 | ole2 | ClamAV clamscan | 1 | 134239741 | 86.320 |
+| 1 | ole2 | Debar | 4 | 134239741 | 11.148 |
+| 1 | gzip | ClamAV clamscan | 1 | 134734357 | 119.571 |
+| 1 | gzip | Debar | 2 | 134734357 | 18.842 |
+| 1 | ooxml | ClamAV clamscan | 1 | 134306773 | 222.526 |
+| 1 | ooxml | Debar | 2 | 134306773 | 16.329 |
+| 1 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 477.123 |
+| 1 | tar-gzip | Debar | 1 | 134639571 | 40.772 |
+| 1 | tar | ClamAV clamscan | 1 | 137692672 | 164.471 |
+| 1 | tar | Debar | 2 | 137692672 | 13.396 |
+| 1 | system | ClamAV clamscan | 1 | 134267211 | 64.638 |
+| 1 | system | Debar | 3 | 134267211 | 11.336 |
+| 2 | text | Debar | 4 | 136714813 | 12.620 |
+| 2 | text | ClamAV clamscan | 1 | 136714813 | 28.515 |
+| 2 | html | Debar | 2 | 134606187 | 14.195 |
+| 2 | html | ClamAV clamscan | 1 | 134606187 | 54.468 |
+| 2 | pdf | Debar | 2 | 135291123 | 17.907 |
+| 2 | pdf | ClamAV clamscan | 1 | 135291123 | 225.465 |
+| 2 | ole2 | Debar | 4 | 134239741 | 11.358 |
+| 2 | ole2 | ClamAV clamscan | 1 | 134239741 | 87.748 |
+| 2 | gzip | Debar | 2 | 134734357 | 19.009 |
+| 2 | gzip | ClamAV clamscan | 1 | 134734357 | 124.218 |
+| 2 | ooxml | Debar | 2 | 134306773 | 15.958 |
+| 2 | ooxml | ClamAV clamscan | 1 | 134306773 | 224.146 |
+| 2 | tar-gzip | Debar | 1 | 134639571 | 40.987 |
+| 2 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 461.570 |
+| 2 | tar | Debar | 2 | 137692672 | 13.298 |
+| 2 | tar | ClamAV clamscan | 1 | 137692672 | 152.908 |
+| 2 | system | Debar | 3 | 134267211 | 10.808 |
+| 2 | system | ClamAV clamscan | 1 | 134267211 | 62.600 |
+| 3 | text | ClamAV clamscan | 1 | 136714813 | 26.170 |
+| 3 | text | Debar | 4 | 136714813 | 12.330 |
+| 3 | html | ClamAV clamscan | 1 | 134606187 | 50.211 |
+| 3 | html | Debar | 2 | 134606187 | 13.887 |
+| 3 | pdf | ClamAV clamscan | 1 | 135291123 | 212.836 |
+| 3 | pdf | Debar | 2 | 135291123 | 17.306 |
+| 3 | ole2 | ClamAV clamscan | 1 | 134239741 | 85.149 |
+| 3 | ole2 | Debar | 4 | 134239741 | 11.046 |
+| 3 | gzip | ClamAV clamscan | 1 | 134734357 | 118.361 |
+| 3 | gzip | Debar | 2 | 134734357 | 18.453 |
+| 3 | ooxml | ClamAV clamscan | 1 | 134306773 | 215.205 |
+| 3 | ooxml | Debar | 2 | 134306773 | 16.073 |
+| 3 | tar-gzip | ClamAV clamscan | 1 | 134639571 | 475.702 |
+| 3 | tar-gzip | Debar | 1 | 134639571 | 40.890 |
+| 3 | tar | ClamAV clamscan | 1 | 137692672 | 158.460 |
+| 3 | tar | Debar | 2 | 137692672 | 13.340 |
+| 3 | system | ClamAV clamscan | 1 | 134267211 | 64.706 |
+| 3 | system | Debar | 3 | 134267211 | 10.954 |
 
 Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.004 s, Debar 0.001 s.
 
 | Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | system | ClamAV clamd | 92 | 4239464 | 9.957 |
-| 1 | system | Debar | 1014 | 4239464 | 9.841 |
-| 1 | text | ClamAV clamd | 50 | 4079616 | 9.883 |
-| 1 | text | Debar | 634 | 4079616 | 10.002 |
-| 1 | html | ClamAV clamd | 35 | 4079616 | 9.950 |
-| 1 | html | Debar | 261 | 4079616 | 10.092 |
-| 1 | binary | ClamAV clamd | 58 | 4079616 | 10.090 |
-| 1 | binary | Debar | 699 | 4079616 | 9.968 |
-| 1 | pdf | ClamAV clamd | 3 | 4079616 | 10.007 |
-| 1 | pdf | Debar | 215 | 4079616 | 10.265 |
-| 1 | ole2 | ClamAV clamd | 68 | 4079616 | 10.232 |
-| 1 | ole2 | Debar | 1229 | 4079616 | 10.055 |
-| 1 | tar | ClamAV clamd | 4 | 4079616 | 6.818 |
-| 1 | tar | Debar | 285 | 4079616 | 9.792 |
-| 2 | system | Debar | 1014 | 4239464 | 9.967 |
-| 2 | system | ClamAV clamd | 92 | 4239464 | 10.057 |
-| 2 | text | Debar | 634 | 4079616 | 10.001 |
-| 2 | text | ClamAV clamd | 50 | 4079616 | 10.118 |
-| 2 | html | Debar | 261 | 4079616 | 10.128 |
-| 2 | html | ClamAV clamd | 35 | 4079616 | 10.109 |
-| 2 | binary | Debar | 699 | 4079616 | 10.201 |
-| 2 | binary | ClamAV clamd | 58 | 4079616 | 10.594 |
-| 2 | pdf | Debar | 215 | 4079616 | 10.408 |
-| 2 | pdf | ClamAV clamd | 3 | 4079616 | 10.174 |
-| 2 | ole2 | Debar | 1229 | 4079616 | 10.508 |
-| 2 | ole2 | ClamAV clamd | 68 | 4079616 | 11.113 |
-| 2 | tar | Debar | 285 | 4079616 | 10.607 |
-| 2 | tar | ClamAV clamd | 4 | 4079616 | 7.607 |
-| 3 | system | ClamAV clamd | 92 | 4239464 | 11.429 |
-| 3 | system | Debar | 1014 | 4239464 | 10.453 |
-| 3 | text | ClamAV clamd | 50 | 4079616 | 10.417 |
-| 3 | text | Debar | 634 | 4079616 | 10.112 |
-| 3 | html | ClamAV clamd | 35 | 4079616 | 10.320 |
-| 3 | html | Debar | 261 | 4079616 | 10.272 |
-| 3 | binary | ClamAV clamd | 58 | 4079616 | 11.088 |
-| 3 | binary | Debar | 699 | 4079616 | 10.285 |
-| 3 | pdf | ClamAV clamd | 3 | 4079616 | 10.387 |
-| 3 | pdf | Debar | 215 | 4079616 | 10.501 |
-| 3 | ole2 | ClamAV clamd | 68 | 4079616 | 10.999 |
-| 3 | ole2 | Debar | 1229 | 4079616 | 10.684 |
-| 3 | tar | ClamAV clamd | 4 | 4079616 | 7.824 |
-| 3 | tar | Debar | 285 | 4079616 | 10.819 |
-| 4 | system | Debar | 1014 | 4239464 | 10.600 |
-| 4 | system | ClamAV clamd | 92 | 4239464 | 11.611 |
-| 4 | text | Debar | 634 | 4079616 | 10.255 |
-| 4 | text | ClamAV clamd | 50 | 4079616 | 10.875 |
-| 4 | html | Debar | 261 | 4079616 | 10.294 |
-| 4 | html | ClamAV clamd | 35 | 4079616 | 10.698 |
-| 4 | binary | Debar | 699 | 4079616 | 10.595 |
-| 4 | binary | ClamAV clamd | 58 | 4079616 | 11.161 |
-| 4 | pdf | Debar | 215 | 4079616 | 10.508 |
-| 4 | pdf | ClamAV clamd | 3 | 4079616 | 10.209 |
-| 4 | ole2 | Debar | 1229 | 4079616 | 10.389 |
-| 4 | ole2 | ClamAV clamd | 68 | 4079616 | 10.742 |
-| 4 | tar | Debar | 285 | 4079616 | 9.839 |
-| 4 | tar | ClamAV clamd | 4 | 4079616 | 7.034 |
-| 5 | system | ClamAV clamd | 92 | 4239464 | 11.454 |
-| 5 | system | Debar | 1014 | 4239464 | 10.546 |
-| 5 | text | ClamAV clamd | 50 | 4079616 | 10.639 |
-| 5 | text | Debar | 634 | 4079616 | 10.113 |
-| 5 | html | ClamAV clamd | 35 | 4079616 | 10.489 |
-| 5 | html | Debar | 261 | 4079616 | 10.294 |
-| 5 | binary | ClamAV clamd | 58 | 4079616 | 10.951 |
-| 5 | binary | Debar | 699 | 4079616 | 10.244 |
-| 5 | pdf | ClamAV clamd | 3 | 4079616 | 10.264 |
-| 5 | pdf | Debar | 215 | 4079616 | 10.160 |
-| 5 | ole2 | ClamAV clamd | 68 | 4079616 | 10.187 |
-| 5 | ole2 | Debar | 1229 | 4079616 | 10.221 |
-| 5 | tar | ClamAV clamd | 4 | 4079616 | 7.060 |
-| 5 | tar | Debar | 285 | 4079616 | 10.274 |
+| 1 | bzip2 | ClamAV clamd | 1 | 134630997 | 214.795 |
+| 1 | bzip2 | Debar | 1 | 134630997 | 379.638 |
+| 2 | bzip2 | Debar | 1 | 134630997 | 373.407 |
+| 2 | bzip2 | ClamAV clamd | 1 | 134630997 | 210.681 |
+| 3 | bzip2 | ClamAV clamd | 1 | 134630997 | 212.671 |
+| 3 | bzip2 | Debar | 1 | 134630997 | 377.214 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.004 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | zip | ClamAV clamd | 1 | 135809906 | 150.357 |
+| 1 | zip | Debar | 2 | 135809906 | 11.618 |
+| 1 | mail | ClamAV clamd | 1 | 134218107 | 336.306 |
+| 1 | mail | Debar | 2 | 134218107 | 11.834 |
+| 2 | zip | Debar | 2 | 135809906 | 11.680 |
+| 2 | zip | ClamAV clamd | 1 | 135809906 | 151.583 |
+| 2 | mail | Debar | 2 | 134218107 | 11.747 |
+| 2 | mail | ClamAV clamd | 1 | 134218107 | 341.378 |
+| 3 | zip | ClamAV clamd | 1 | 135809906 | 152.449 |
+| 3 | zip | Debar | 2 | 135809906 | 11.558 |
+| 3 | mail | ClamAV clamd | 1 | 134218107 | 337.150 |
+| 3 | mail | Debar | 2 | 134218107 | 11.677 |
+
+Median start and database load, over an empty folder, subtracted from every round: ClamAV clamd 0.004 s, Debar 0.001 s.
+
+| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | text | ClamAV clamd | 2 | 136714813 | 13.924 |
+| 1 | text | Debar | 13 | 136714813 | 10.633 |
+| 1 | html | ClamAV clamd | 1 | 134606187 | 15.389 |
+| 1 | html | Debar | 6 | 134606187 | 11.108 |
+| 1 | pdf | ClamAV clamd | 1 | 135291123 | 73.247 |
+| 1 | pdf | Debar | 4 | 135291123 | 9.521 |
+| 1 | ole2 | ClamAV clamd | 1 | 134239741 | 28.469 |
+| 1 | ole2 | Debar | 14 | 134239741 | 10.395 |
+| 1 | gzip | ClamAV clamd | 1 | 134734357 | 83.914 |
+| 1 | gzip | Debar | 5 | 134734357 | 12.042 |
+| 1 | ooxml | ClamAV clamd | 1 | 134306773 | 73.095 |
+| 1 | ooxml | Debar | 5 | 134306773 | 10.729 |
+| 1 | tar-gzip | ClamAV clamd | 1 | 134639571 | 161.808 |
+| 1 | tar-gzip | Debar | 1 | 134639571 | 13.707 |
+| 1 | tar | ClamAV clamd | 1 | 137692672 | 52.361 |
+| 1 | tar | Debar | 6 | 137692672 | 10.913 |
+| 1 | system | ClamAV clamd | 1 | 134267211 | 20.433 |
+| 1 | system | Debar | 10 | 134267211 | 9.849 |
+| 2 | text | Debar | 13 | 136714813 | 10.491 |
+| 2 | text | ClamAV clamd | 2 | 136714813 | 13.411 |
+| 2 | html | Debar | 6 | 134606187 | 11.257 |
+| 2 | html | ClamAV clamd | 1 | 134606187 | 16.045 |
+| 2 | pdf | Debar | 4 | 135291123 | 9.827 |
+| 2 | pdf | ClamAV clamd | 1 | 135291123 | 79.223 |
+| 2 | ole2 | Debar | 14 | 134239741 | 10.602 |
+| 2 | ole2 | ClamAV clamd | 1 | 134239741 | 29.330 |
+| 2 | gzip | Debar | 5 | 134734357 | 12.079 |
+| 2 | gzip | ClamAV clamd | 1 | 134734357 | 84.656 |
+| 2 | ooxml | Debar | 5 | 134306773 | 10.715 |
+| 2 | ooxml | ClamAV clamd | 1 | 134306773 | 74.729 |
+| 2 | tar-gzip | Debar | 1 | 134639571 | 13.947 |
+| 2 | tar-gzip | ClamAV clamd | 1 | 134639571 | 169.410 |
+| 2 | tar | Debar | 6 | 137692672 | 10.929 |
+| 2 | tar | ClamAV clamd | 1 | 137692672 | 54.468 |
+| 2 | system | Debar | 10 | 134267211 | 9.895 |
+| 2 | system | ClamAV clamd | 1 | 134267211 | 20.197 |
+| 3 | text | ClamAV clamd | 2 | 136714813 | 13.759 |
+| 3 | text | Debar | 13 | 136714813 | 10.578 |
+| 3 | html | ClamAV clamd | 1 | 134606187 | 15.749 |
+| 3 | html | Debar | 6 | 134606187 | 11.287 |
+| 3 | pdf | ClamAV clamd | 1 | 135291123 | 77.551 |
+| 3 | pdf | Debar | 4 | 135291123 | 10.045 |
+| 3 | ole2 | ClamAV clamd | 1 | 134239741 | 30.691 |
+| 3 | ole2 | Debar | 14 | 134239741 | 10.468 |
+| 3 | gzip | ClamAV clamd | 1 | 134734357 | 83.781 |
+| 3 | gzip | Debar | 5 | 134734357 | 12.182 |
+| 3 | ooxml | ClamAV clamd | 1 | 134306773 | 74.385 |
+| 3 | ooxml | Debar | 5 | 134306773 | 10.725 |
+| 3 | tar-gzip | ClamAV clamd | 1 | 134639571 | 162.047 |
+| 3 | tar-gzip | Debar | 1 | 134639571 | 13.799 |
+| 3 | tar | ClamAV clamd | 1 | 137692672 | 57.259 |
+| 3 | tar | Debar | 6 | 137692672 | 11.187 |
+| 3 | system | ClamAV clamd | 1 | 134267211 | 21.901 |
+| 3 | system | Debar | 10 | 134267211 | 10.145 |
 
 </details>
 
 ## Reproduce a comparison
 
-- Race code: [debar-benchmarks](https://github.com/debar-security/debar-benchmarks) at [dce95c4](https://github.com/debar-security/debar-benchmarks/tree/dce95c4ff3af5a81fac1be625ce6fb33a75aac78)
-- Debar: [debar](https://github.com/debar-security/debar) at [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e), built in [`ghcr.io/mkhanal/debar-toolchain@sha256:66314abde77154874b737df7275bd98d335310ff924edd40d3129a881af3f243`](https://github.com/users/mkhanal/packages/container/package/debar-toolchain)
-- ClamAV and its databases: [`ghcr.io/mkhanal/debar-clamav-observer@sha256:5f3e8f94c79e014d25d92c33a4782d87551de84a46f0dbe5be1106f54921b829`](https://github.com/users/mkhanal/packages/container/package/debar-clamav-observer), from [debar-clamav-harness](https://github.com/debar-security/debar-clamav-harness) at [90a5ffe](https://github.com/debar-security/debar-clamav-harness/tree/90a5ffe8d6c1519dd8a59728e958712888d933e8), which also holds the positive control
-- Corpus: synthetic slices written by Debar's `acceptance` crate at the Debar commit (the [debar-speed-corpus](https://github.com/debar-security/debar-speed-corpus) corpus replaces them)
-- Results file: [`results/2026-11-30-46351687496.json`](results/2026-11-30-46351687496.json), run [46351687496](https://github.com/debar-security/debar-benchmarks/actions/runs/46351687496)
+- Race code: [debar-benchmarks](https://github.com/debar-security/debar-benchmarks) at [5f6eb3e](https://github.com/debar-security/debar-benchmarks/tree/5f6eb3e6407277f936594c6b58f23fb2751676c3)
+- Debar: [debar](https://github.com/debar-security/debar) at [f54e11e](https://github.com/debar-security/debar/tree/f54e11e73557f958b83835a2bb05b3e508fc0493), built in [`ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e`](https://github.com/orgs/debar-security/packages/container/package/debar-toolchain)
+- ClamAV and its databases: [`ghcr.io/debar-security/debar-clamav-observer@sha256:6d0689f9ad6d5f1fcc727537cc1ec9beb53bc86cf1bfd22454ed598b2691c0eb`](https://github.com/orgs/debar-security/packages/container/package/debar-clamav-observer), from [debar-clamav-harness](https://github.com/debar-security/debar-clamav-harness) at [95cf2a3](https://github.com/debar-security/debar-clamav-harness/tree/95cf2a324f9bcb4ce6ee230fe2c28bf3b60ef263), which also holds the positive control
+- Corpus: [debar-speed-corpus](https://github.com/debar-security/debar-speed-corpus) release [v1](https://github.com/debar-security/debar-speed-corpus/releases/tag/v1)
+- Results file: [`results/2026-11-30-46453494128.json`](results/2026-11-30-46453494128.json), run [46453494128](https://github.com/debar-security/debar-benchmarks/actions/runs/46453494128)
 
 Locally, with git, Python 3 and Docker (the corpus needs Python 3.12):
 
 ```sh
 git clone https://github.com/debar-security/debar-benchmarks.git && cd debar-benchmarks
-race/reproduce results/2026-11-30-46351687496.json ../reproduce-work
+race/reproduce results/2026-11-30-46453494128.json ../reproduce-work
 ```
 
-A quick check on a subset: `KINDS=text,pdf ROUNDS=1 SCAN_SECONDS=2 THREADS=0 race/reproduce results/2026-11-30-46351687496.json ../reproduce-work`.
+A quick check on a subset: `KINDS=text,pdf ROUNDS=1 SCAN_SECONDS=2 THREADS=0 race/reproduce results/2026-11-30-46453494128.json ../reproduce-work`.
 
 On GitHub's runners, from a fork of this repository:
 
 ```sh
-gh workflow run reproduce.yml -R YOUR_ACCOUNT/debar-benchmarks -f results-file=results/2026-11-30-46351687496.json -f runner=ubuntu-24.04
-gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks -f debar-ref=11ea816b352f0e83f97097b5cc5f378c6b891d9e \
-  -f harness-ref=90a5ffe8d6c1519dd8a59728e958712888d933e8 -f corpus=synthetic -f publish=false
+gh workflow run reproduce.yml -R YOUR_ACCOUNT/debar-benchmarks -f results-file=results/2026-11-30-46453494128.json -f runner=ubuntu-24.04
+gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks -f debar-ref=f54e11e73557f958b83835a2bb05b3e508fc0493 \
+  -f harness-ref=95cf2a324f9bcb4ce6ee230fe2c28bf3b60ef263 -f corpus=v1 -f publish=false
 ```
 
 `race/reproduce` reads every commit, digest and the corpus from the results file, then:
@@ -573,5 +655,7 @@ Every run's results file, never rewritten. Debar against ClamAV, medians of one 
 
 | Date | Corpus | Debar | Architecture | Ratio per kind |
 | --- | --- | --- | --- | --- |
+| [2026-11-30](results/2026-11-30-46453494128.json) | v1 | [f54e11e](https://github.com/debar-security/debar/tree/f54e11e73557f958b83835a2bb05b3e508fc0493) | x86_64 | text 5.1× faster, html 5.3× faster, pdf 18× faster, ole2 21× faster, gzip 9.1× faster, ooxml 22× faster, zip 19× faster, tar-gzip 9.0× faster, tar 17× faster, bzip2 2.5× slower, mail 43× faster, system 12× faster |
+| [2026-11-30](results/2026-11-30-46453494128.json) | v1 | [f54e11e](https://github.com/debar-security/debar/tree/f54e11e73557f958b83835a2bb05b3e508fc0493) | aarch64 | text 6.3× faster, html 6.4× faster, pdf 24× faster, ole2 28× faster, gzip 12× faster, ooxml 26× faster, zip 21× faster, tar-gzip 11× faster, tar 23× faster, bzip2 2.0× slower, mail 46× faster, system 15× faster |
 | [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | x86_64 | text 7.4× faster, html 5.2× faster, pdf 45× faster, ole2 13× faster, tar 31× faster, system 10× faster, binary 7.1× faster |
 | [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | aarch64 | text 9.3× faster, html 5.7× faster, pdf 49× faster, ole2 13× faster, tar 35× faster, system 8.7× faster, binary 9.1× faster |
