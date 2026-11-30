@@ -1,11 +1,11 @@
 """Turn one race's raw output into the results JSON this repository keeps.
 
   results.py collect RESULTS_DIRECTORY KINDS_FILE OUT.json
-      one architecture's race output (machine.txt, files.tsv, *.tsv) as JSON
-  results.py assemble OUT.json ARCHITECTURE.json... (environment: RUN_URL, RUN_DATE,
+      one shard's race output (machine.txt, files.tsv, *.tsv) as JSON: the kinds one runner raced
+  results.py assemble OUT.json SHARD.json... (environment: RUN_URL, RUN_DATE,
       CORPUS_COMMIT, CORPUS_SHA256SUMS_SHA256, and GitHub's GITHUB_SERVER_URL, GITHUB_REPOSITORY,
       GITHUB_REPOSITORY_OWNER)
-      the run's record: both architectures and the provenance they share
+      the run's record: every shard, grouped by architecture, and the provenance they share
 
 A results file is written once and never rewritten.
 """
@@ -16,7 +16,7 @@ import os
 import sys
 from pathlib import Path
 
-SCHEMA = 1
+SCHEMA = 2
 SHARED_PROVENANCE = {
     "race commit": "race_commit",
     "harness commit": "harness_commit",
@@ -42,6 +42,7 @@ def collect(results, kinds_file, out):
     files = {row["kind"]: row for row in read_tsv(results / "files.tsv")}
     record = {
         "architecture": machine["architecture"],
+        "shard": kinds[0][3],
         "machine": machine,
         "kinds": [
             {
@@ -53,7 +54,7 @@ def collect(results, kinds_file, out):
                 "smallest_bytes": int(files[kind]["smallest"]),
                 "largest_bytes": int(files[kind]["largest"]),
             }
-            for kind, holds, source in kinds
+            for kind, holds, source, _ in kinds
         ],
         "detection_check": (results / "detections.txt").read_text(encoding="utf-8").strip(),
         "single_thread": timings(results / "loads.tsv", results / "rounds.tsv", 1),
@@ -79,8 +80,8 @@ def read_kinds(path):
     kinds = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if line:
-            kind, holds, source = line.split("\t")
-            kinds.append((kind, holds, source))
+            kind, holds, source, shard = line.split("\t")
+            kinds.append((kind, holds, source, shard))
     return kinds
 
 
@@ -121,11 +122,11 @@ def repositories():
     }
 
 
-def assemble(out, architecture_files):
-    architectures = [json.loads(path.read_text(encoding="utf-8")) for path in architecture_files]
+def assemble(out, shard_files):
+    shards = [json.loads(path.read_text(encoding="utf-8")) for path in shard_files]
     provenance = {}
     for machine_key, field in SHARED_PROVENANCE.items():
-        values = {architecture["machine"][machine_key] for architecture in architectures}
+        values = {shard["machine"][machine_key] for shard in shards}
         if len(values) != 1:
             raise SystemExit(f"the architectures disagree on {machine_key}: {sorted(values)}")
         provenance[field] = values.pop()
@@ -137,7 +138,15 @@ def assemble(out, architecture_files):
         "corpus_commit": os.environ.get("CORPUS_COMMIT") or None,
         "corpus_sha256sums_sha256": os.environ.get("CORPUS_SHA256SUMS_SHA256") or None,
         "repositories": repositories(),
-        "architectures": sorted(architectures, key=lambda architecture: architecture["architecture"], reverse=True),
+        "architectures": [
+            {
+                "architecture": name,
+                "shards": sorted(
+                    (shard for shard in shards if shard["architecture"] == name), key=lambda shard: shard["shard"]
+                ),
+            }
+            for name in sorted({shard["architecture"] for shard in shards}, reverse=True)
+        ],
     }
     if out.exists():
         raise SystemExit(f"{out} exists, and a results file is never rewritten")

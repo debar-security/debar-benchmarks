@@ -5,7 +5,7 @@ trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
 usage="usage: $0 RESULTS_FILE WORK_DIRECTORY
 Reruns a published result with the commits, images and corpus its provenance names, on this machine.
 Needs git, python3 (3.12 for a corpus version) and Docker.
-Environment: ROUNDS (5), SCAN_SECONDS (10), THREADS (the processor count; 0 leaves out the clamd race),
+Environment: ROUNDS (3), SCAN_SECONDS (10), THREADS (the processor count; 0 leaves out the clamd race),
 KINDS (a comma-separated subset, default every kind), OBSERVER_IMAGE and DEBAR_TOOLCHAIN_IMAGE (default the
 recorded ones, to use a copy of the same image under another name)."
 if [ "$#" -ne 2 ]; then

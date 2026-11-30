@@ -1,12 +1,12 @@
-text	plain-text documents	govdocs1 (licence `govdocs1`)
-html	web pages	govdocs1 (licence `govdocs1`)
-pdf	PDF documents	govdocs1 (licence `govdocs1`)
-ole2	Word, Excel and PowerPoint 97-2003 documents	govdocs1 (licence `govdocs1`)
-gzip	gzip files as found on the web	govdocs1 (licence `govdocs1`)
-ooxml	Word, Excel and PowerPoint 2007+ documents	NapierOne (licence `napierone-ogl`)
-zip	ZIP archives (Deflate) of office documents and PDFs	NapierOne (licence `napierone-ogl`)
-tar-gzip	upstream source tarballs, .orig.tar.gz	Debian 13 trixie (licence `debian-main`)
-tar	upstream source tarballs, decompressed	Debian 13 trixie (licence `debian-main`)
-bzip2	upstream source tarballs, .orig.tar.bz2	Debian 13 trixie (licence `debian-main`)
-mail	single email messages, RFC 822, no attachments	Enron email corpus (licence `enron-cmu`), built from source
-system	regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture	buildpack-deps:trixie (licence `debian-binaries`), built from source
+text	plain-text documents	govdocs1 (licence `govdocs1`)	3
+html	web pages	govdocs1 (licence `govdocs1`)	3
+pdf	PDF documents	govdocs1 (licence `govdocs1`)	3
+ole2	Word, Excel and PowerPoint 97-2003 documents	govdocs1 (licence `govdocs1`)	3
+gzip	gzip files as found on the web	govdocs1 (licence `govdocs1`)	3
+ooxml	Word, Excel and PowerPoint 2007+ documents	NapierOne (licence `napierone-ogl`)	3
+zip	ZIP archives (Deflate) of office documents and PDFs	NapierOne (licence `napierone-ogl`)	2
+tar-gzip	upstream source tarballs, .orig.tar.gz	Debian 13 trixie (licence `debian-main`)	3
+tar	upstream source tarballs, decompressed	Debian 13 trixie (licence `debian-main`)	3
+bzip2	upstream source tarballs, .orig.tar.bz2	Debian 13 trixie (licence `debian-main`)	1
+mail	single email messages, RFC 822, no attachments	Enron email corpus (licence `enron-cmu`), built from source	2
+system	regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture	buildpack-deps:trixie (licence `debian-binaries`), built from source	3

@@ -22,7 +22,7 @@ on:
         description: How many interleaved rounds to time.
         required: false
         type: string
-        default: "5"
+        default: "3"
       scan-seconds:
         description: About how many seconds each scanner spends on one kind in one round.
         required: false
@@ -51,16 +51,57 @@ env:
   CORPUS: v1
 
 jobs:
+  plan:
+    name: plan the shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      corpus: ${{ steps.corpus.outputs.corpus }}
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - name: Check out the race
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Choose the corpus
+        id: corpus
+        run: |
+          corpus="${CORPUS_INPUT:-$CORPUS}"
+          case "$corpus" in
+            synthetic) ;;
+            v[0-9]*) corpus="${corpus#v}" ;&
+            [0-9]*) corpus="v$corpus" ;;
+            *) echo "corpus is a version number or synthetic, not $corpus" >&2; exit 2 ;;
+          esac
+          echo "corpus=$corpus" >> "$GITHUB_OUTPUT"
+        env:
+          CORPUS_INPUT: ${{ inputs.corpus }}
+      - name: List the shards, the kinds one runner races
+        id: shards
+        run: |
+          kinds_file=race/kinds-corpus.tsv
+          [ "$CORPUS" = synthetic ] && kinds_file=race/kinds-synthetic.tsv
+          echo "shards=$(cut -f4 "$kinds_file" | sort -u | python3 -I -c 'import json, sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+        env:
+          CORPUS: ${{ steps.corpus.outputs.corpus }}
+
   race:
-    name: race (${{ matrix.runner }})
+    name: race (${{ matrix.runner }}, shard ${{ matrix.shard }})
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     permissions:
       contents: read
+    env:
+      CORPUS: ${{ needs.plan.outputs.corpus }}
+      SHARD: ${{ matrix.shard }}
     steps:
       - name: Check out the race
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -81,18 +122,13 @@ jobs:
           ref: ${{ inputs.debar-ref || 'main' }}
           path: debar
           persist-credentials: false
-      - name: Choose the corpus
+      - name: Write the shard's kinds
         run: |
-          corpus="${CORPUS_INPUT:-$CORPUS}"
-          case "$corpus" in
-            synthetic) ;;
-            v[0-9]*) corpus="${corpus#v}" ;&
-            [0-9]*) corpus="v$corpus" ;;
-            *) echo "corpus is a version number or synthetic, not $corpus" >&2; exit 2 ;;
-          esac
-          echo "CORPUS=$corpus" >> "$GITHUB_ENV"
-        env:
-          CORPUS_INPUT: ${{ inputs.corpus }}
+          kinds_file=benchmarks/race/kinds-corpus.tsv
+          [ "$CORPUS" = synthetic ] && kinds_file=benchmarks/race/kinds-synthetic.tsv
+          awk -F'\t' -v shard="$SHARD" '$4 == shard' "$kinds_file" > shard-kinds.tsv
+          cat shard-kinds.tsv
+          echo "KINDS_FILE=$PWD/shard-kinds.tsv" >> "$GITHUB_ENV"
       - name: Build Debar
         working-directory: debar
         run: ./in-toolchain cargo build --release --locked --bin debar --bin debar-compiler
@@ -113,7 +149,6 @@ jobs:
           ./in-toolchain cargo run --release --locked --manifest-path synthetic-corpus/Cargo.toml -- \
             /work/synthetic-corpus/slices
           echo "CORPUS_DIRECTORY=debar/synthetic-corpus/slices" >> "$GITHUB_ENV"
-          echo "KINDS_FILE=benchmarks/race/kinds-synthetic.tsv" >> "$GITHUB_ENV"
       - name: Fetch the corpus release
         if: env.CORPUS != 'synthetic'
         run: |
@@ -122,10 +157,10 @@ jobs:
           curl --fail --location --silent --show-error --retry 3 --output SHA256SUMS \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/debar-speed-corpus/releases/download/$CORPUS/SHA256SUMS"
           echo "CORPUS_SHA256SUMS_SHA256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          # shellcheck disable=SC2046
           python3 -I speed-corpus/corpus.py fetch --version "${CORPUS#v}" --out corpus-files \
-            --kinds $(cut -f1 benchmarks/race/kinds-corpus.tsv)
+            --kinds $(cut -f1 "$KINDS_FILE")
           echo "CORPUS_DIRECTORY=corpus-files" >> "$GITHUB_ENV"
-          echo "KINDS_FILE=benchmarks/race/kinds-corpus.tsv" >> "$GITHUB_ENV"
       - name: Write the positive control, files that signatures detect
         run: |
           harness/fixtures/build positive-control
@@ -140,7 +175,7 @@ jobs:
           THREADS="${THREADS_INPUT:-$(nproc)}" \
             benchmarks/race/race debar/target/release "$CORPUS_DIRECTORY" "$KINDS_FILE" positive-control race-output
         env:
-          ROUNDS: ${{ inputs.rounds || '5' }}
+          ROUNDS: ${{ inputs.rounds || '3' }}
           SCAN_SECONDS: ${{ inputs.scan-seconds || '10' }}
           THREADS_INPUT: ${{ inputs.threads }}
       - name: Collect the results
@@ -155,7 +190,7 @@ jobs:
       - name: Keep the race's output
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: race-${{ matrix.runner }}
+          name: race-${{ matrix.runner }}-shard-${{ matrix.shard }}
           path: race-output
           if-no-files-found: error
 
@@ -181,13 +216,12 @@ jobs:
       - name: Write the results file, README, PERFORMANCE and charts
         run: |
           # shellcheck disable=SC1091
-          . race-output/race-ubuntu-24.04/corpus.env
+          . race-output/race-ubuntu-24.04-shard-1/corpus.env
           export CORPUS CORPUS_COMMIT CORPUS_SHA256SUMS_SHA256
           RUN_DATE="$(date -u +%Y-%m-%d)"
           export RUN_DATE
           export RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          python3 -I report/results.py assemble "results/$RUN_DATE-$GITHUB_RUN_ID.json" \
-            race-output/race-ubuntu-24.04/architecture.json race-output/race-ubuntu-24.04-arm/architecture.json
+          python3 -I report/results.py assemble "results/$RUN_DATE-$GITHUB_RUN_ID.json" race-output/*/architecture.json
           python3 -I report/render.py .
           cat README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit them

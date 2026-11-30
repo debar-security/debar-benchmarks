@@ -123,7 +123,7 @@ REPRODUCE_STEPS = """`race/reproduce` reads every commit, digest and the corpus 
 5. runs `race/race`, which starts the recorded observer image with no network and both scanners inside, checks the detections are identical and times the interleaved rounds;
 6. writes the machine record and every timing to `WORK_DIRECTORY/output`, and prints its ratios beside the published ones for the same architecture.
 
-`OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on."""
+A full rerun of the real corpus on one machine takes many hours (the published run splits the kinds over several runners); `KINDS` picks a subset. `OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on."""
 
 
 def chart_path(architecture):
@@ -197,12 +197,27 @@ def spread(values):
     return {"median": statistics.median(values), "lowest": values[0], "highest": values[-1]}
 
 
+def shards_of(architecture):
+    return architecture.get("shards") or [architecture]
+
+
+def first_machine(architecture):
+    return shards_of(architecture)[0]["machine"]
+
+
+def threads_of(architecture):
+    return next(shard["threaded"]["threads"] for shard in shards_of(architecture) if shard["threaded"])
+
+
 def figures(architecture, threaded=False):
-    timing = architecture["threaded"] if threaded else architecture["single_thread"]
-    if timing is None:
-        return None
-    reference, debar = ("clamd", "debar_threaded") if threaded else ("reference", "debar")
-    return [kind_figures(timing, kind["kind"], reference, debar) for kind in architecture["kinds"]]
+    rows = []
+    for shard in shards_of(architecture):
+        timing = shard["threaded"] if threaded else shard["single_thread"]
+        if timing is None:
+            continue
+        reference, debar = ("clamd", "debar_threaded") if threaded else ("reference", "debar")
+        rows += [kind_figures(timing, kind["kind"], reference, debar) for kind in shard["kinds"]]
+    return rows or None
 
 
 def mib(value):
@@ -217,8 +232,31 @@ def times(value):
     return f"{value:.0f}×" if value >= 10 else f"{value:.1f}×"
 
 
+def ratio_spread(ratio):
+    lowest, highest = ratio["lowest"], ratio["highest"]
+    if lowest >= 1:
+        return f"({times(lowest)}–{times(highest)})"
+    if highest < 1:
+        return f"({times(1 / highest)}–{times(1 / lowest)} slower)"
+    return f"({verdict(lowest)} to {verdict(highest)})"
+
+
+def verdict(ratio):
+    if ratio >= 1:
+        return f"{times(ratio)} faster"
+    return f"{times(1 / ratio)} slower"
+
+
 def machine_line(architecture):
-    machine = architecture["machine"]
+    shards = shards_of(architecture)
+    if len(shards) == 1:
+        return describe_machine(shards[0]["machine"]) + "."
+    return "\n".join(
+        f"- {', '.join(kind['kind'] for kind in shard['kinds'])}: {describe_machine(shard['machine'])}." for shard in shards
+    )
+
+
+def describe_machine(machine):
     cores = machine.get("cores per socket", "not reported")
     layout = (
         f" ({cores} cores × {machine['threads per core']} threads per core)" if cores != "not reported" else ""
@@ -238,21 +276,21 @@ def virtual_machine(machine):
 
 
 def reference_version(architecture):
-    return architecture["machine"]["reference"].split("/")[0]
+    return first_machine(architecture)["reference"].split("/")[0]
 
 
 def headline_table(architecture, rows, threaded=False):
-    threads = architecture["threaded"]["threads"] if threaded else 1
+    threads = threads_of(architecture) if threaded else 1
     reference = "ClamAV clamd" if threaded else "ClamAV clamscan"
     lines = [
-        f"| Kind | {reference}, MiB/s | Debar{' `--threads ' + str(threads) + '`' if threaded else ''}, MiB/s | Debar is N× faster |",
+        f"| Kind | {reference}, MiB/s | Debar{' `--threads ' + str(threads) + '`' if threaded else ''}, MiB/s | Debar against ClamAV |",
         "| --- | ---: | ---: | ---: |",
     ]
     for row in rows:
         lines.append(
             f"| {row['kind']} | {mib(row['reference']['median'])} ({mib(row['reference']['lowest'])}–{mib(row['reference']['highest'])}) "
             f"| {mib(row['debar']['median'])} ({mib(row['debar']['lowest'])}–{mib(row['debar']['highest'])}) "
-            f"| **{times(row['ratio']['median'])}** ({times(row['ratio']['lowest'])}–{times(row['ratio']['highest'])}) |"
+            f"| **{verdict(row['ratio']['median'])}** {ratio_spread(row['ratio'])} |"
         )
     return "\n".join(lines)
 
@@ -292,7 +330,7 @@ def readme(record, record_name):
         "",
         f"Corpus: {corpus_name(record)}. Debar [{short(record['debar_commit'])}]({DEBAR}/tree/{record['debar_commit']}) "
         f"against {reference_version(record['architectures'][0])}. Throughput is the median of "
-        f"{figures(record['architectures'][0])[0]['rounds']} interleaved rounds, with the lowest and highest round in brackets; "
+        f"{figures(record['architectures'][0])[0]['rounds']} interleaved rounds, with the lowest and highest round beside it; "
         "higher is better. [Run]({run}) · [results file]({file}).".format(run=record["run_url"], file=record_name),
         "",
         QUALIFIER,
@@ -303,7 +341,7 @@ def readme(record, record_name):
         parts += [
             f"### {name}: one thread",
             "",
-            f"{machine_line(architecture)}.",
+            machine_line(architecture),
             "",
             f"![Throughput per kind on {name}, ClamAV clamscan and Debar, one thread]({chart_path(architecture)})",
             "",
@@ -313,7 +351,7 @@ def readme(record, record_name):
         threaded = figures(architecture, threaded=True)
         if threaded:
             parts += [
-                f"### {name}: {architecture['threaded']['threads']} threads, clamd against `debar measure-scan --threads {architecture['threaded']['threads']}`",
+                f"### {name}: {threads_of(architecture)} threads, clamd against `debar measure-scan --threads {threads_of(architecture)}`",
                 "",
                 headline_table(architecture, threaded, threaded=True),
                 "",
@@ -348,7 +386,7 @@ def kind_table(record, architecture):
         "| Kind | What it holds | Source | Files | Total | Smallest | Largest | Manifest |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |",
     ]
-    for kind in architecture["kinds"]:
+    for kind in (kind for shard in shards_of(architecture) for kind in shard["kinds"]):
         lines.append(
             f"| {kind['kind']} | {kind['holds']} | {kind['source']} | {kind['files']} | {size(kind['bytes'])} "
             f"| {size(kind['smallest_bytes'])} | {size(kind['largest_bytes'])} | {manifest_link(record, kind['kind'])} |"
@@ -389,17 +427,21 @@ MACHINE_FIELDS = [
 
 
 def machine_table(architectures):
-    names = [ARCHITECTURE_NAMES.get(a["architecture"], a["architecture"]) for a in architectures]
-    lines = ["| | " + " | ".join(names) + " |", "| --- |" + " --- |" * len(names)]
+    columns = []
+    for architecture in architectures:
+        name = ARCHITECTURE_NAMES.get(architecture["architecture"], architecture["architecture"])
+        shards = shards_of(architecture)
+        for shard in shards:
+            label = name if len(shards) == 1 else f"{name}: {', '.join(kind['kind'] for kind in shard['kinds'])}"
+            columns.append((label, shard["machine"]))
+    lines = ["| | " + " | ".join(label for label, _ in columns) + " |", "| --- |" + " --- |" * len(columns)]
     for label, key in MACHINE_FIELDS:
-        lines.append(
-            f"| {label} | " + " | ".join(a["machine"].get(key, "not recorded") for a in architectures) + " |"
-        )
+        lines.append(f"| {label} | " + " | ".join(machine.get(key, "not recorded") for _, machine in columns) + " |")
     return "\n".join(lines)
 
 
 def command_lines(architecture):
-    machine = architecture["machine"]
+    machine = first_machine(architecture)
     lines = [
         "```sh",
         "# ClamAV, one thread: the reference options, then the kind's folder named COPIES times",
@@ -407,8 +449,9 @@ def command_lines(architecture):
         "# Debar, one thread: its defaults, the same limits",
         "debar measure-scan --image IMAGE FOLDER ...",
     ]
-    if architecture["threaded"]:
-        threads = architecture["threaded"]["threads"]
+    if figures(architecture, threaded=True):
+        threads = threads_of(architecture)
+        machine = next(shard["machine"] for shard in shards_of(architecture) if shard["threaded"])
         lines += [
             f"# ClamAV, {threads} threads: clamd with this configuration, then one MULTISCAN of a folder of COPIES hard-linked copies",
             f"#   {machine['clamd configuration']}",
@@ -421,7 +464,11 @@ def command_lines(architecture):
 
 
 def raw_rounds(architecture, threaded=False):
-    timing = architecture["threaded"] if threaded else architecture["single_thread"]
+    return "\n\n".join(shard_rounds(shard, threaded) for shard in shards_of(architecture) if not threaded or shard["threaded"])
+
+
+def shard_rounds(shard, threaded):
+    timing = shard["threaded"] if threaded else shard["single_thread"]
     lines = ["| Round | Kind | Scanner | Copies | Bytes per copy | Wall seconds |", "| ---: | --- | --- | ---: | ---: | ---: |"]
     for row in timing["rounds"]:
         lines.append(
@@ -444,10 +491,10 @@ def provenance(record, record_name):
             f"| Race code | [{short(record['race_commit'])}]({REPOSITORY}/tree/{record['race_commit']}) |",
             f"| Debar | [{short(record['debar_commit'])}]({DEBAR}/tree/{record['debar_commit']}), built in `{record['debar_toolchain_image']}` |",
             f"| ClamAV (observer image) | `{observer}`, [package]({observer_package(observer)}), [built from]({HARNESS}/blob/{record['harness_commit']}/observer/Dockerfile) |",
-            f"| ClamAV version and databases | {record['architectures'][0]['machine']['reference']}; "
+            f"| ClamAV version and databases | {first_machine(record['architectures'][0])['reference']}; "
             + "; ".join(
                 f"{key.removeprefix('database ')} {value}"
-                for key, value in record["architectures"][0]["machine"].items()
+                for key, value in first_machine(record["architectures"][0]).items()
                 if key.startswith("database ")
             )
             + " |",
@@ -492,13 +539,19 @@ def performance(record, record_name, history, method, alternatives):
         ]
     parts += [
         "Both scanners also scan a positive control, files that the databases detect, so a check that both found "
-        "nothing proves nothing is impossible. Detection check: "
-        + record["architectures"][0]["detection_check"],
+        "nothing proves nothing is impossible. Detection check, on each runner:",
+        "",
+        "\n".join(
+            f"- {ARCHITECTURE_NAMES.get(architecture['architecture'], architecture['architecture'])}, "
+            f"{', '.join(kind['kind'] for kind in shard['kinds'])}: {shard['detection_check']}"
+            for architecture in record["architectures"]
+            for shard in shards_of(architecture)
+        ),
         "",
         "#### Command lines",
         "",
         f"Race code: [{short(record['race_commit'])}]({REPOSITORY}/tree/{record['race_commit']}/race). "
-        f"ClamAV's engine switch file, beside its databases: `{record['architectures'][0]['machine']['reference switch file']}` "
+        f"ClamAV's engine switch file, beside its databases: `{first_machine(record['architectures'][0])['reference switch file']}` "
         f"([parsers-debar-has.cfg]({REPOSITORY}/blob/{record['race_commit']}/race/parsers-debar-has.cfg)).",
         "",
         command_lines(record["architectures"][0]),
@@ -521,7 +574,7 @@ def performance(record, record_name, history, method, alternatives):
         threaded = figures(architecture, threaded=True)
         if threaded:
             parts += [
-                f"#### {name}, {architecture['threaded']['threads']} threads",
+                f"#### {name}, {threads_of(architecture)} threads",
                 "",
                 headline_table(architecture, threaded, threaded=True),
                 "",
@@ -547,14 +600,14 @@ def performance(record, record_name, history, method, alternatives):
     ]
     parts += [method.strip(), "", alternatives.strip(), "", "## History", ""]
     parts += [
-        "Every run's results file, never rewritten. Ratios are the medians of one thread.",
+        "Every run's results file, never rewritten. Debar against ClamAV, medians of one thread.",
         "",
         "| Date | Corpus | Debar | Architecture | " + "Ratio per kind |",
         "| --- | --- | --- | --- | --- |",
     ]
     for entry, name in reversed(history):
         for architecture in entry["architectures"]:
-            ratios = ", ".join(f"{row['kind']} {times(row['ratio']['median'])}" for row in figures(architecture))
+            ratios = ", ".join(f"{row['kind']} {verdict(row['ratio']['median'])}" for row in figures(architecture))
             parts.append(
                 f"| [{entry['date']}]({name}) | {entry['corpus']} | [{short(entry['debar_commit'])}]({entry['repositories']['debar']}/tree/{entry['debar_commit']}) "
                 f"| {architecture['architecture']} | {ratios} |"
@@ -637,7 +690,7 @@ def chart_svg(architecture, record):
                 f'<text class="muted" x="{x(values["highest"]) + 6:.1f}" y="{middle + 4}" font-size="11">{mib(values["median"])}</text>'
             )
         out.append(
-            f'<text class="text" x="{width - 8}" y="{y + group / 2 + 4}" text-anchor="end" font-weight="600">{times(row["ratio"]["median"])} faster</text>'
+            f'<text class="text" x="{width - 8}" y="{y + group / 2 + 4}" text-anchor="end" font-weight="600">{verdict(row["ratio"]["median"])}</text>'
         )
     out.append("</svg>")
     return "\n".join(out) + "\n"

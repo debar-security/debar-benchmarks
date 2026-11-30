@@ -38,4 +38,4 @@ exec docker run --rm --network none --entrypoint bash \
     --volume "$corpus:/corpus:ro" \
     --volume "$positive_control:/positive-control:ro" \
     --volume "$results:/results" \
-    "$OBSERVER_IMAGE" /race/race-in-container.sh "${ROUNDS:-5}" "${SCAN_SECONDS:-10}" "${THREADS:-0}" /results
+    "$OBSERVER_IMAGE" /race/race-in-container.sh "${ROUNDS:-3}" "${SCAN_SECONDS:-10}" "${THREADS:-0}" /results

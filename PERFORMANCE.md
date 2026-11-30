@@ -78,7 +78,11 @@ Files as scanned on arm64 (aarch64):
 | ole2 | OLE2 containers in which neither scanner reaches a stream: typing and the container header only | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
 | tar | tar archives | synthetic, written by Debar's acceptance crate | 32 | 3.9 MiB | 1.0 KiB | 2.0 MiB | generated, no manifest |
 
-Both scanners also scan a positive control, files that the databases detect, so a check that both found nothing proves nothing is impossible. Detection check: 284 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+Both scanners also scan a positive control, files that the databases detect, so a check that both found nothing proves nothing is impossible. Detection check, on each runner:
+
+- x86_64, system, text, html, binary, pdf, ole2, tar: 284 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
+Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
+- arm64 (aarch64), system, text, html, binary, pdf, ole2, tar: 234 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.
 Scanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.
 
 #### Command lines
@@ -105,27 +109,27 @@ Median of the rounds, lowest and highest round in brackets. MiB/s is higher-is-b
 
 ![Throughput per kind on x86_64](charts/x86_64.svg)
 
-| Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar is N× faster |
+| Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| system | 7.58 (7.41–7.65) | 75.4 (75.0–76.6) | **10×** (9.9×–10×) |
-| text | 8.15 (7.92–8.26) | 59.8 (58.8–60.0) | **7.4×** (7.2×–7.4×) |
-| html | 6.55 (6.37–6.64) | 33.7 (33.6–33.8) | **5.2×** (5.1×–5.3×) |
-| binary | 9.31 (8.58–10.0) | 65.9 (64.9–66.7) | **7.1×** (6.7×–7.6×) |
-| pdf | 0.63 (0.61–0.65) | 28.5 (28.3–28.7) | **45×** (44×–47×) |
-| ole2 | 11.2 (10.7–11.5) | 144 (143–145) | **13×** (13×–13×) |
-| tar | 1.19 (1.16–1.22) | 36.3 (36.2–36.4) | **31×** (30×–31×) |
+| system | 7.58 (7.41–7.65) | 75.4 (75.0–76.6) | **10× faster** (9.9×–10×) |
+| text | 8.15 (7.92–8.26) | 59.8 (58.8–60.0) | **7.4× faster** (7.2×–7.4×) |
+| html | 6.55 (6.37–6.64) | 33.7 (33.6–33.8) | **5.2× faster** (5.1×–5.3×) |
+| binary | 9.31 (8.58–10.0) | 65.9 (64.9–66.7) | **7.1× faster** (6.7×–7.6×) |
+| pdf | 0.63 (0.61–0.65) | 28.5 (28.3–28.7) | **45× faster** (44×–47×) |
+| ole2 | 11.2 (10.7–11.5) | 144 (143–145) | **13× faster** (13×–13×) |
+| tar | 1.19 (1.16–1.22) | 36.3 (36.2–36.4) | **31× faster** (30×–31×) |
 
 #### x86_64, 4 threads
 
-| Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar is N× faster |
+| Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| system | 18.5 (17.9–19.0) | 217 (216–217) | **12×** (11×–12×) |
-| text | 19.0 (19.0–19.2) | 178 (178–179) | **9.4×** (9.3×–9.4×) |
-| html | 15.3 (15.3–15.4) | 86.4 (85.7–86.7) | **5.6×** (5.6×–5.6×) |
-| binary | 22.6 (22.0–23.2) | 206 (206–207) | **9.1×** (8.9×–9.4×) |
-| pdf | 1.33 (1.30–1.40) | 82.2 (81.3–82.5) | **62×** (59×–63×) |
-| ole2 | 26.8 (26.3–27.9) | 405 (401–405) | **15×** (15×–15×) |
-| tar | 2.60 (2.55–2.64) | 105 (104–105) | **40×** (40×–41×) |
+| system | 18.5 (17.9–19.0) | 217 (216–217) | **12× faster** (11×–12×) |
+| text | 19.0 (19.0–19.2) | 178 (178–179) | **9.4× faster** (9.3×–9.4×) |
+| html | 15.3 (15.3–15.4) | 86.4 (85.7–86.7) | **5.6× faster** (5.6×–5.6×) |
+| binary | 22.6 (22.0–23.2) | 206 (206–207) | **9.1× faster** (8.9×–9.4×) |
+| pdf | 1.33 (1.30–1.40) | 82.2 (81.3–82.5) | **62× faster** (59×–63×) |
+| ole2 | 26.8 (26.3–27.9) | 405 (401–405) | **15× faster** (15×–15×) |
+| tar | 2.60 (2.55–2.64) | 105 (104–105) | **40× faster** (40×–41×) |
 
 <details><summary>Every round, x86_64</summary>
 
@@ -285,27 +289,27 @@ Median start and database load, over an empty folder, subtracted from every roun
 
 ![Throughput per kind on arm64 (aarch64)](charts/aarch64.svg)
 
-| Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar is N× faster |
+| Kind | ClamAV clamscan, MiB/s | Debar, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| system | 12.4 (12.0–13.4) | 107 (105–109) | **8.7×** (8.0×–8.8×) |
-| text | 6.80 (6.48–7.13) | 63.0 (62.8–63.4) | **9.3×** (8.9×–9.7×) |
-| html | 4.64 (4.59–4.96) | 26.3 (26.2–26.7) | **5.7×** (5.4×–5.7×) |
-| binary | 7.60 (7.19–8.23) | 69.9 (69.1–72.0) | **9.1×** (8.7×–9.7×) |
-| pdf | 0.50 (0.47–0.50) | 24.4 (23.8–24.9) | **49×** (48×–52×) |
-| ole2 | 9.66 (8.64–10.2) | 128 (124–130) | **13×** (13×–14×) |
-| tar | 0.92 (0.87–0.94) | 32.3 (32.2–32.6) | **35×** (35×–37×) |
+| system | 12.4 (12.0–13.4) | 107 (105–109) | **8.7× faster** (8.0×–8.8×) |
+| text | 6.80 (6.48–7.13) | 63.0 (62.8–63.4) | **9.3× faster** (8.9×–9.7×) |
+| html | 4.64 (4.59–4.96) | 26.3 (26.2–26.7) | **5.7× faster** (5.4×–5.7×) |
+| binary | 7.60 (7.19–8.23) | 69.9 (69.1–72.0) | **9.1× faster** (8.7×–9.7×) |
+| pdf | 0.50 (0.47–0.50) | 24.4 (23.8–24.9) | **49× faster** (48×–52×) |
+| ole2 | 9.66 (8.64–10.2) | 128 (124–130) | **13× faster** (13×–14×) |
+| tar | 0.92 (0.87–0.94) | 32.3 (32.2–32.6) | **35× faster** (35×–37×) |
 
 #### arm64 (aarch64), 4 threads
 
-| Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar is N× faster |
+| Kind | ClamAV clamd, MiB/s | Debar `--threads 4`, MiB/s | Debar against ClamAV |
 | --- | ---: | ---: | ---: |
-| system | 32.6 (32.0–37.4) | 392 (387–417) | **12×** (11×–12×) |
-| text | 18.7 (17.9–19.7) | 244 (241–247) | **13×** (13×–13×) |
-| html | 13.2 (12.7–13.7) | 98.9 (98.7–101) | **7.5×** (7.4×–7.7×) |
-| binary | 20.6 (20.2–22.4) | 266 (257–273) | **13×** (12×–13×) |
-| pdf | 1.14 (1.12–1.17) | 80.4 (79.6–82.3) | **70×** (70×–72×) |
-| ole2 | 24.6 (23.8–26.0) | 460 (448–476) | **19×** (18×–19×) |
-| tar | 2.21 (1.99–2.28) | 108 (103–113) | **51×** (49×–52×) |
+| system | 32.6 (32.0–37.4) | 392 (387–417) | **12× faster** (11×–12×) |
+| text | 18.7 (17.9–19.7) | 244 (241–247) | **13× faster** (13×–13×) |
+| html | 13.2 (12.7–13.7) | 98.9 (98.7–101) | **7.5× faster** (7.4×–7.7×) |
+| binary | 20.6 (20.2–22.4) | 266 (257–273) | **13× faster** (12×–13×) |
+| pdf | 1.14 (1.12–1.17) | 80.4 (79.6–82.3) | **70× faster** (70×–72×) |
+| ole2 | 24.6 (23.8–26.0) | 460 (448–476) | **19× faster** (18×–19×) |
+| tar | 2.21 (1.99–2.28) | 108 (103–113) | **51× faster** (49×–52×) |
 
 <details><summary>Every round, arm64 (aarch64)</summary>
 
@@ -495,7 +499,7 @@ gh workflow run speed-race.yml -R YOUR_ACCOUNT/debar-benchmarks -f debar-ref=11e
 5. runs `race/race`, which starts the recorded observer image with no network and both scanners inside, checks the detections are identical and times the interleaved rounds;
 6. writes the machine record and every timing to `WORK_DIRECTORY/output`, and prints its ratios beside the published ones for the same architecture.
 
-`OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on.
+A full rerun of the real corpus on one machine takes many hours (the published run splits the kinds over several runners); `KINDS` picks a subset. `OBSERVER_IMAGE` and `DEBAR_TOOLCHAIN_IMAGE` take a copy of the same image under another name. A different machine gives different MiB/s; the ratios are what should agree. The `reproduce.yml` workflow runs the same script on a GitHub runner, and `speed-race.yml` with `publish=false` runs the whole race at the recorded inputs with the race code of the branch it runs on.
 
 ## Method
 
@@ -522,7 +526,11 @@ Before anything is timed, both scanners scan every file of every kind and the po
 
 ### Interleaving and spread
 
-The rounds are interleaved: each round times every kind once on each side, and the order of the two sides alternates from round to round, so a runner that slows down part-way through slows both. Five rounds by default. The spread shown is the lowest and highest single round. Each architecture is one GitHub-hosted runner, a shared virtual machine; the machine record of each run states which processor it had.
+The rounds are interleaved: each round times every kind once on each side, and the order of the two sides alternates from round to round, so a runner that slows down part-way through slows both. Three rounds by default. The spread shown is the lowest and highest single round.
+
+### Runners and shards
+
+On the real corpus one pass over every kind costs ClamAV most of an hour, more than one hosted runner's six hours allow for the detection check, the calibration and the rounds together. So each architecture's kinds are split into shards (the fourth column of [`race/kinds-corpus.tsv`](race/kinds-corpus.tsv)), each raced on its own GitHub-hosted runner, a shared virtual machine. Both scanners of a kind always run on the same runner, interleaved, so every ratio compares like with like; different kinds may have run on different processors, and the machine table lists each runner with the kinds it raced.
 
 ### Threads
 
@@ -561,9 +569,9 @@ A speed ratio is only honest between scanners that run the same signatures and m
 
 ## History
 
-Every run's results file, never rewritten. Ratios are the medians of one thread.
+Every run's results file, never rewritten. Debar against ClamAV, medians of one thread.
 
 | Date | Corpus | Debar | Architecture | Ratio per kind |
 | --- | --- | --- | --- | --- |
-| [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | x86_64 | system 10×, text 7.4×, html 5.2×, binary 7.1×, pdf 45×, ole2 13×, tar 31× |
-| [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | aarch64 | system 8.7×, text 9.3×, html 5.7×, binary 9.1×, pdf 49×, ole2 13×, tar 35× |
+| [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | x86_64 | system 10× faster, text 7.4× faster, html 5.2× faster, binary 7.1× faster, pdf 45× faster, ole2 13× faster, tar 31× faster |
+| [2026-11-30](results/2026-11-30-46351687496.json) | synthetic | [11ea816](https://github.com/debar-security/debar/tree/11ea816b352f0e83f97097b5cc5f378c6b891d9e) | aarch64 | system 8.7× faster, text 9.3× faster, html 5.7× faster, binary 9.1× faster, pdf 49× faster, ole2 13× faster, tar 35× faster |

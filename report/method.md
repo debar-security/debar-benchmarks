@@ -23,7 +23,11 @@ Before anything is timed, both scanners scan every file of every kind and the po
 
 ### Interleaving and spread
 
-The rounds are interleaved: each round times every kind once on each side, and the order of the two sides alternates from round to round, so a runner that slows down part-way through slows both. Five rounds by default. The spread shown is the lowest and highest single round. Each architecture is one GitHub-hosted runner, a shared virtual machine; the machine record of each run states which processor it had.
+The rounds are interleaved: each round times every kind once on each side, and the order of the two sides alternates from round to round, so a runner that slows down part-way through slows both. Three rounds by default. The spread shown is the lowest and highest single round.
+
+### Runners and shards
+
+On the real corpus one pass over every kind costs ClamAV most of an hour, more than one hosted runner's six hours allow for the detection check, the calibration and the rounds together. So each architecture's kinds are split into shards (the fourth column of [`race/kinds-corpus.tsv`](race/kinds-corpus.tsv)), each raced on its own GitHub-hosted runner, a shared virtual machine. Both scanners of a kind always run on the same runner, interleaved, so every ratio compares like with like; different kinds may have run on different processors, and the machine table lists each runner with the kinds it raced.
 
 ### Threads
 
