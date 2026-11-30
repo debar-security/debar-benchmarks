@@ -481,6 +481,12 @@ def performance(record, record_name, history, method, alternatives):
     for architecture in record["architectures"]:
         name = ARCHITECTURE_NAMES.get(architecture["architecture"], architecture["architecture"])
         parts += [f"Files as scanned on {name}:", "", kind_table(record, architecture), ""]
+    if not is_synthetic(record):
+        parts += [
+            f"Each source's licence, and why `mail` and `system` are built from their sources rather than "
+            f"redistributed: [the corpus README at {short(record['corpus_commit'])}]({CORPUS}/blob/{record['corpus_commit']}/README.md#sources-and-licences).",
+            "",
+        ]
     parts += [
         "Both scanners also scan a positive control, files that the databases detect, so a check that both found "
         "nothing proves nothing is impossible. Detection check: "
