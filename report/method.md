@@ -45,7 +45,7 @@ A grouped bar chart per architecture, one pair of bars per kind, bars from zero 
 
 These are turned off in ClamAV for the race, and are what a user of ClamAV gets that Debar does not yet give:
 
-- Executables: ELF parsing (`--scan-elf=no`), and every PE step but the header parse and section hashes: unpackers, the import-table hash, Authenticode and icon matching (`PE:0x10` in the switch file, which keeps section hashes alone).
+- Executables: ELF parsing (`--scan-elf=no`), and every PE step but the header parse and section hashes: unpackers, the import-table hash, Authenticode and icon matching (`PE:0x10` in the switch file, which keeps section hashes alone). With PE scanning on, `--max-embeddedpe=1` is what keeps ClamAV's search for a PE embedded inside another off; Debar does no embedded-PE search, so this is like for like.
 - Signature programs, ClamAV's bytecode signatures (`--bytecode=no`).
 - Heuristic alerts (`--heuristic-alerts=no`).
 - Flash (SWF), XML documents, Hangul Word Processor, OneNote and images, with image fuzzy hashes (`--scan-swf=no`, `--scan-xmldocs=no`, `--scan-hwp3=no`, `--scan-onenote=no`, `--scan-image=no`, `--scan-image-fuzzy-hash=no`).
