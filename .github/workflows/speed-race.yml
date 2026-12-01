@@ -232,7 +232,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: write # pushes the results branch and merges its pull request
+      pull-requests: write # opens the pull request that records the results
     steps:
       - name: Check out the race
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -255,19 +256,21 @@ jobs:
           python3 -I report/results.py assemble "results/$RUN_DATE-$GITHUB_RUN_ID.json" race-output/*/architecture.json
           python3 -I report/render.py .
           cat README.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit them
+      - name: Record them on main through a pull request
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="results/$GITHUB_RUN_ID"
+          title="Record the speed race of $(date -u +%Y-%m-%d), run $GITHUB_RUN_ID"
+          git switch --quiet --create "$branch"
           git add results charts README.md PERFORMANCE.md
-          git commit --quiet --signoff --message "Record the speed race of $(date -u +%Y-%m-%d), run $GITHUB_RUN_ID" \
+          git commit --quiet --signoff --message "$title" \
             --message "From $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
           authorization="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
-          for attempt in 1 2 3; do
-            git -c http.extraheader="Authorization: Basic $authorization" pull --quiet --rebase origin main &&
-              git -c http.extraheader="Authorization: Basic $authorization" push --quiet origin HEAD:main && exit 0
-            echo "push attempt $attempt failed" >&2
-          done
-          exit 1
+          git -c http.extraheader="Authorization: Basic $authorization" push --quiet origin "$branch"
+          gh pr create --base main --head "$branch" --title "$title" \
+            --body "The speed race's results, from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          gh pr merge "$branch" --merge --delete-branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
