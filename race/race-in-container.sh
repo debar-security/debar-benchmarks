@@ -284,7 +284,7 @@ MaxThreads $threads
 DisableCache yes
 Bytecode no
 HeuristicAlerts no
-ScanPE no
+ScanPE yes
 ScanELF no
 ScanSWF no
 ScanXMLDOCS no
