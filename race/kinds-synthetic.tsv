@@ -6,3 +6,4 @@ pdf	PDF documents	synthetic, written by Debar's acceptance crate	1
 ole2	OLE2 containers in which neither scanner reaches a stream: typing and the container header only	synthetic, written by Debar's acceptance crate	1
 tar	tar archives	synthetic, written by Debar's acceptance crate	1
 bzip2	bzip2 files of tar archives, one decoding past the 16 MiB a scan holds	synthetic, written by Debar's acceptance crate	1
+pe	Windows programs: a 512-byte PE32 header and up to three sections of random bytes	synthetic, written by Debar's acceptance crate	1
