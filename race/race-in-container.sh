@@ -27,7 +27,7 @@ same_limits_as_debar=(
 )
 reference_options=(
     --disable-cache --bytecode=no --heuristic-alerts=no
-    --scan-pe=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no
+    --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no
     --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1
     "${same_limits_as_debar[@]}"
     --tempdir="$reference_temporary_files"
@@ -284,7 +284,7 @@ MaxThreads $threads
 DisableCache yes
 Bytecode no
 HeuristicAlerts no
-ScanPE no
+ScanPE yes
 ScanELF no
 ScanSWF no
 ScanXMLDOCS no

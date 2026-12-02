@@ -11,7 +11,7 @@ Written for a sceptic. Everything here is in [`race/`](race) and [the workflow](
 ### Like for like
 
 - **The same signatures.** Both scanners load the same database files, taken from the observer image: ClamAV reads them as shipped; Debar compiles the same files into its image before the race.
-- **ClamAV limited to the formats Debar supports today.** ClamAV runs with the parsers Debar lacks turned off, by its options (`--scan-pe=no`, `--scan-elf=no`, `--bytecode=no` and the rest, listed with each run) and an engine switch file beside its databases ([`race/parsers-debar-has.cfg`](race/parsers-debar-has.cfg)). Without this, ClamAV would be doing work Debar does not do, and the ratio would mean nothing.
+- **ClamAV limited to the formats Debar supports today.** ClamAV runs with the parsers Debar lacks turned off, by its options (`--scan-elf=no`, `--bytecode=no` and the rest, listed with each run) and an engine switch file beside its databases ([`race/parsers-debar-has.cfg`](race/parsers-debar-has.cfg)). Without this, ClamAV would be doing work Debar does not do, and the ratio would mean nothing.
 - **The same limits.** ClamAV is given Debar's default scan limits: 100 MiB per file, 400 MiB per scan, 10,000 files, 17 levels of recursion, 120 seconds of scan time.
 - **One thread, one file at a time, no result cache** (`--disable-cache`). Neither scanner remembers a clean file, though every round scans the same files many times.
 - **Temporary files on tmpfs.** ClamAV writes what it extracts to a temporary directory; that directory is a tmpfs, so ClamAV is not slowed by a disk. The corpus, the databases and Debar's image are also on tmpfs, and are read once before timing, so neither side waits on a disk.
@@ -45,7 +45,7 @@ A grouped bar chart per architecture, one pair of bars per kind, bars from zero 
 
 These are turned off in ClamAV for the race, and are what a user of ClamAV gets that Debar does not yet give:
 
-- Executables: PE and ELF parsing, with Authenticode and icon matching (`--scan-pe=no`, `--scan-elf=no`).
+- Executables: ELF parsing (`--scan-elf=no`), and every PE step but the header parse and section hashes: unpackers, the import-table hash, Authenticode and icon matching (`PE:0x10` in the switch file, which keeps section hashes alone). With PE scanning on, `--max-embeddedpe=1` is what keeps ClamAV's search for a PE embedded inside another off; Debar does no embedded-PE search, so this is like for like.
 - Signature programs, ClamAV's bytecode signatures (`--bytecode=no`).
 - Heuristic alerts (`--heuristic-alerts=no`).
 - Flash (SWF), XML documents, Hangul Word Processor, OneNote and images, with image fuzzy hashes (`--scan-swf=no`, `--scan-xmldocs=no`, `--scan-hwp3=no`, `--scan-onenote=no`, `--scan-image=no`, `--scan-image-fuzzy-hash=no`).
