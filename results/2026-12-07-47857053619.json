@@ -1,0 +1,3302 @@
+{
+  "schema": 2,
+  "date": "2026-12-07",
+  "run_url": "https://github.com/debar-security/debar-benchmarks/actions/runs/47857053619",
+  "race_commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+  "harness_commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+  "debar_commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+  "debar_toolchain_image": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+  "observer_image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+  "corpus": "v1",
+  "corpus_commit": "71265e64cc74ff66b799aa4d05fac4ae02be53bc",
+  "corpus_sha256sums_sha256": "cfc54730f9b8afbe7dfd5f0212bbd2ff70b696d934570ac868852384a79ebcc3",
+  "corpus_fetcher_commit": "0d80dcc33b10a9ce6ed8ee6d3a4ac54ea65d6ccc",
+  "repositories": {
+    "race": "https://github.com/debar-security/debar-benchmarks",
+    "debar": "https://github.com/debar-security/debar",
+    "harness": "https://github.com/debar-security/debar-clamav-harness",
+    "corpus": "https://github.com/debar-security/debar-speed-corpus"
+  },
+  "architectures": [
+    {
+      "architecture": "x86_64",
+      "shards": [
+        {
+          "architecture": "x86_64",
+          "shard": "1",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24 20261129.29.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "x86_64",
+            "processor": "Intel(R) Xeon(R) 6975P-C",
+            "processor vendor": "GenuineIntel",
+            "processors": "4",
+            "cores per socket": "2",
+            "threads per core": "2",
+            "sockets": "1",
+            "processor max MHz": "not reported",
+            "processor BogoMIPS": "5400.00",
+            "hypervisor": "KVM",
+            "virtualisation": "full",
+            "memory": "15.3 GiB",
+            "kernel": "7.0.0-1018-aws",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "1.49 0.76 0.30 1/312 137",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "76fa3c3c7ead7e11fe9119f2e269b32b598571aeb590340bb68659cdab945299",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "3.25 2.97 2.26 1/304 5443"
+          },
+          "kinds": [
+            {
+              "kind": "bzip2",
+              "holds": "upstream source tarballs, .orig.tar.bz2",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 206,
+              "bytes": 134630997,
+              "smallest_bytes": 1338,
+              "largest_bytes": 6132233
+            }
+          ],
+          "detection_check": "238 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 6.925599
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.000912
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 6.933679
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.001025
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 6.830206
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.001002
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 465.157527
+              },
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 49.06468
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 49.11083
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 464.238625
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 464.471238
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 49.103728
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.002994
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.000895
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.003207
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.000908
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.00315
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.000986
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 198.299907
+              },
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 21.247931
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 21.257399
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 198.758073
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 196.907508
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 21.117151
+              }
+            ]
+          }
+        },
+        {
+          "architecture": "x86_64",
+          "shard": "2",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24 20261129.29.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "x86_64",
+            "processor": "Intel(R) Xeon(R) 6975P-C",
+            "processor vendor": "GenuineIntel",
+            "processors": "4",
+            "cores per socket": "2",
+            "threads per core": "2",
+            "sockets": "1",
+            "processor max MHz": "not reported",
+            "processor BogoMIPS": "5400.00",
+            "hypervisor": "KVM",
+            "virtualisation": "full",
+            "memory": "15.3 GiB",
+            "kernel": "7.0.0-1018-aws",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "0.82 0.50 0.27 1/307 160",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "76fa3c3c7ead7e11fe9119f2e269b32b598571aeb590340bb68659cdab945299",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "3.12 3.01 2.77 1/303 611034"
+          },
+          "kinds": [
+            {
+              "kind": "zip",
+              "holds": "ZIP archives (Deflate) of office documents and PDFs",
+              "source": "NapierOne (licence `napierone-ogl`)",
+              "files": 98,
+              "bytes": 135809906,
+              "smallest_bytes": 26248,
+              "largest_bytes": 6484580
+            },
+            {
+              "kind": "mail",
+              "holds": "single email messages, RFC 822, no attachments",
+              "source": "Enron email corpus (licence `enron-cmu`), built from source",
+              "files": 50410,
+              "bytes": 134218107,
+              "smallest_bytes": 418,
+              "largest_bytes": 257468
+            }
+          ],
+          "detection_check": "50540 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 26 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 7.046352
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.000993
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 6.801255
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.000914
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 6.7446
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.000992
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 354.372072
+              },
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 18.020098
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 759.052464
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 17.307632
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 17.888936
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 352.83666
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 17.498735
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 759.552568
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 350.231576
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 17.67361
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 746.970265
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 17.487592
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.002964
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.000859
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.003045
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.000868
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.00301
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.000979
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 152.360388
+              },
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 13.950431
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 325.621092
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 13.160594
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 13.95186
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 153.292923
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 13.137515
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 323.593216
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 151.991008
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 13.947531
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 323.328617
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 13.073129
+              }
+            ]
+          }
+        },
+        {
+          "architecture": "x86_64",
+          "shard": "3",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24 20261129.29.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "x86_64",
+            "processor": "Intel(R) Xeon(R) 6973P-C",
+            "processor vendor": "GenuineIntel",
+            "processors": "4",
+            "cores per socket": "2",
+            "threads per core": "2",
+            "sockets": "1",
+            "processor max MHz": "2600.0000",
+            "processor BogoMIPS": "5200.00",
+            "hypervisor": "Microsoft",
+            "virtualisation": "full",
+            "memory": "15.6 GiB",
+            "kernel": "7.0.0-1020-azure",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "1.60 0.90 0.36 1/280 155",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "76fa3c3c7ead7e11fe9119f2e269b32b598571aeb590340bb68659cdab945299",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "3.10 3.08 2.92 1/270 114699"
+          },
+          "kinds": [
+            {
+              "kind": "text",
+              "holds": "plain-text documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 579,
+              "bytes": 136714813,
+              "smallest_bytes": 25,
+              "largest_bytes": 6266940
+            },
+            {
+              "kind": "html",
+              "holds": "web pages",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 2551,
+              "bytes": 134606187,
+              "smallest_bytes": 97,
+              "largest_bytes": 5618861
+            },
+            {
+              "kind": "pdf",
+              "holds": "PDF documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 247,
+              "bytes": 135291123,
+              "smallest_bytes": 2268,
+              "largest_bytes": 6243545
+            },
+            {
+              "kind": "ole2",
+              "holds": "Word, Excel and PowerPoint 97-2003 documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 299,
+              "bytes": 134239741,
+              "smallest_bytes": 9728,
+              "largest_bytes": 6586368
+            },
+            {
+              "kind": "gzip",
+              "holds": "gzip files as found on the web",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 285,
+              "bytes": 134734357,
+              "smallest_bytes": 1424,
+              "largest_bytes": 6304320
+            },
+            {
+              "kind": "ooxml",
+              "holds": "Word, Excel and PowerPoint 2007+ documents",
+              "source": "NapierOne (licence `napierone-ogl`)",
+              "files": 217,
+              "bytes": 134306773,
+              "smallest_bytes": 10308,
+              "largest_bytes": 6684375
+            },
+            {
+              "kind": "tar-gzip",
+              "holds": "upstream source tarballs, .orig.tar.gz",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 397,
+              "bytes": 134639571,
+              "smallest_bytes": 2618,
+              "largest_bytes": 5051212
+            },
+            {
+              "kind": "tar",
+              "holds": "upstream source tarballs, decompressed",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 178,
+              "bytes": 137692672,
+              "smallest_bytes": 8192,
+              "largest_bytes": 6481920
+            },
+            {
+              "kind": "system",
+              "holds": "regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture",
+              "source": "buildpack-deps:trixie (licence `debian-binaries`), built from source",
+              "files": 4108,
+              "bytes": 134267211,
+              "smallest_bytes": 7,
+              "largest_bytes": 4897700
+            }
+          ],
+          "detection_check": "8893 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 6.87599
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.001045
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 7.684636
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.001048
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 7.079697
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.000998
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 20.958155
+              },
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.391874
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 34.491738
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 10.470062
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 157.67437
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 14.238317
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 58.035068
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 11.692867
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 88.349754
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 15.562665
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 186.045318
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 15.216202
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 350.786986
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 22.706638
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 122.740623
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.868255
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 49.807648
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 13.391195
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 136714813,
+                "seconds": 11.851365
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 23.580428
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.264156
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 39.64448
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 15.620476
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 167.940246
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 12.602679
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 60.970634
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 16.857166
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 91.498028
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 14.416106
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 177.548765
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 22.234837
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 345.506802
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.550908
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 116.482101
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 13.091449
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 48.767852
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 21.8575
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 136714813,
+                "seconds": 11.244862
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 38.346883
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.130825
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 170.192197
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 15.469664
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 59.949279
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 12.291437
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 92.467268
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 16.499261
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 179.085147
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 15.247846
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 340.989546
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 20.984967
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 111.598913
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 137692672,
+                "seconds": 10.932158
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 46.538919
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 12.488694
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.003252
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.000878
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.003023
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.000795
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.002903
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.000853
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.170608
+              },
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 11,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.640677
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.791085
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.415913
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 66.219813
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.568204
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 21.954135
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 12,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.386652
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 62.425745
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134734357,
+                "seconds": 12.839189
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 70.18593
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134306773,
+                "seconds": 10.10301
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 140.09594
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 16.229244
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 43.815861
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 137692672,
+                "seconds": 12.040839
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 16.167721
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 10,
+                "bytes_per_copy": 134267211,
+                "seconds": 10.880323
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 11,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.746906
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.038454
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.244046
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.768816
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.443905
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 65.566716
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 12,
+                "bytes_per_copy": 134239741,
+                "seconds": 9.5275
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 22.459867
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134734357,
+                "seconds": 11.929702
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 61.426474
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134306773,
+                "seconds": 10.194011
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 68.128137
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 15.817748
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 136.750514
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.725934
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 43.371725
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 10,
+                "bytes_per_copy": 134267211,
+                "seconds": 10.806411
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 15.721478
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 136714813,
+                "seconds": 11.795653
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 11,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.540066
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.394981
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.326622
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 63.081986
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.411945
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 22.430895
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 12,
+                "bytes_per_copy": 134239741,
+                "seconds": 9.685114
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 61.031713
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134734357,
+                "seconds": 11.840092
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 67.477237
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 4,
+                "bytes_per_copy": 134306773,
+                "seconds": 9.474203
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 137.567548
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 16.037363
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 44.555516
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.754784
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 15.781277
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 10,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.231199
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "architecture": "aarch64",
+      "shards": [
+        {
+          "architecture": "aarch64",
+          "shard": "1",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24-arm64 20261129.199.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "aarch64",
+            "processor": "Neoverse-N2",
+            "processor vendor": "ARM",
+            "processors": "4",
+            "cores per socket": "not reported",
+            "threads per core": "1",
+            "sockets": "-",
+            "processor max MHz": "not reported",
+            "processor BogoMIPS": "2000.00",
+            "hypervisor": "not reported",
+            "virtualisation": "not reported",
+            "memory": "15.6 GiB",
+            "kernel": "7.0.0-1020-azure",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "1.65 0.75 0.28 1/281 156",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "fe908a90c90718dfb3801af72427830efa42fa64c8d48ed83c1bbf048a335068",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "2.92 3.00 2.47 1/274 5874"
+          },
+          "kinds": [
+            {
+              "kind": "bzip2",
+              "holds": "upstream source tarballs, .orig.tar.bz2",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 206,
+              "bytes": 134630997,
+              "smallest_bytes": 1338,
+              "largest_bytes": 6132233
+            }
+          ],
+          "detection_check": "238 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 7.892437
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.001456
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 7.695951
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.001345
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 8.050458
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.001506
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 702.262631
+              },
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 56.479433
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 57.553719
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 672.008898
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 683.260772
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 57.928692
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.003923
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.001759
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.00398
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.001373
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.004442
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.001697
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 240.853882
+              },
+              {
+                "round": 1,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 20.989125
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 21.010149
+              },
+              {
+                "round": 2,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 245.779755
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 244.506415
+              },
+              {
+                "round": 3,
+                "kind": "bzip2",
+                "scanner": "debar_threaded",
+                "copies": 1,
+                "bytes_per_copy": 134630997,
+                "seconds": 21.175281
+              }
+            ]
+          }
+        },
+        {
+          "architecture": "aarch64",
+          "shard": "2",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24-arm64 20261129.199.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "aarch64",
+            "processor": "Neoverse-N2",
+            "processor vendor": "ARM",
+            "processors": "4",
+            "cores per socket": "not reported",
+            "threads per core": "1",
+            "sockets": "-",
+            "processor max MHz": "not reported",
+            "processor BogoMIPS": "2000.00",
+            "hypervisor": "not reported",
+            "virtualisation": "not reported",
+            "memory": "15.6 GiB",
+            "kernel": "7.0.0-1020-azure",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "0.96 0.61 0.29 1/267 181",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "fe908a90c90718dfb3801af72427830efa42fa64c8d48ed83c1bbf048a335068",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "3.04 3.02 2.91 1/269 611944"
+          },
+          "kinds": [
+            {
+              "kind": "zip",
+              "holds": "ZIP archives (Deflate) of office documents and PDFs",
+              "source": "NapierOne (licence `napierone-ogl`)",
+              "files": 98,
+              "bytes": 135809906,
+              "smallest_bytes": 26248,
+              "largest_bytes": 6484580
+            },
+            {
+              "kind": "mail",
+              "holds": "single email messages, RFC 822, no attachments",
+              "source": "Enron email corpus (licence `enron-cmu`), built from source",
+              "files": 50410,
+              "bytes": 134218107,
+              "smallest_bytes": 418,
+              "largest_bytes": 257468
+            }
+          ],
+          "detection_check": "50540 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 26 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 7.788889
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.001417
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 7.608185
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.00132
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 7.910251
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.001503
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 453.658947
+              },
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 20.735513
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 1089.526892
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 22.516025
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 20.880698
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 448.091855
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 22.974405
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 1103.006417
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 474.457412
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 20.576116
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 1055.154835
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 23.138512
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.00398
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.00147
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.004209
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.001619
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.003896
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.001325
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 167.727307
+              },
+              {
+                "round": 1,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 12.290659
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 384.097592
+              },
+              {
+                "round": 1,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 13.397197
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 12.609826
+              },
+              {
+                "round": 2,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 167.651882
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 13.345428
+              },
+              {
+                "round": 2,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 367.361061
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135809906,
+                "seconds": 161.513905
+              },
+              {
+                "round": 3,
+                "kind": "zip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 135809906,
+                "seconds": 12.296715
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134218107,
+                "seconds": 377.272477
+              },
+              {
+                "round": 3,
+                "kind": "mail",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134218107,
+                "seconds": 12.933143
+              }
+            ]
+          }
+        },
+        {
+          "architecture": "aarch64",
+          "shard": "3",
+          "machine": {
+            "race commit": "8f4f47f1c58a1166c80476654c8eab5dbdc79f09",
+            "harness commit": "83db69df37ac7ff732e1009e39a6bca761fded63",
+            "Debar commit": "c04bc513e6ab5f5b37913d728bcc17e1f09c3e6b",
+            "Debar built in": "ghcr.io/debar-security/debar-toolchain@sha256:0fb34cb2b3c52959679c78dadef4d3365f70c3fc7e79fc0d037b371ea0129f0e",
+            "observer image": "ghcr.io/debar-security/debar-clamav-observer@sha256:2b03054759acce91266c05c680f1a13af691f31c4f560df46f1861af02b78f52",
+            "corpus": "v1",
+            "runner image": "ubuntu24-arm64 20261129.199.1",
+            "host operating system": "Ubuntu 24.04.5 LTS",
+            "docker": "28.0.4",
+            "architecture": "aarch64",
+            "processor": "Neoverse-V3",
+            "processor vendor": "ARM",
+            "processors": "4",
+            "cores per socket": "not reported",
+            "threads per core": "1",
+            "sockets": "-",
+            "processor max MHz": "not reported",
+            "processor BogoMIPS": "2000.00",
+            "hypervisor": "not reported",
+            "virtualisation": "not reported",
+            "memory": "15.6 GiB",
+            "kernel": "7.0.0-1020-azure",
+            "container operating system": "Debian GNU/Linux 13 (trixie)",
+            "loadavg at start": "1.50 0.69 0.26 1/272 146",
+            "reference": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "database bytecode.cvd": "version 339, 80 signatures, built 11 Sep 2025 08-29 -0400",
+            "database daily.cvd": "version 28165, 355788 signatures, built 26 Oct 2026 06-27 +0000",
+            "database main.cvd": "version 63, 3287027 signatures, built 16 Dec 2025 23-18 +0000",
+            "reference options": "--disable-cache --bytecode=no --heuristic-alerts=no --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1 --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000 --tempdir=/tmp/reference-temporary-files",
+            "reference switch file": "ARCHIVE:0x40018E DOCUMENT:0x7DD MAIL:0x1 PE:0x10",
+            "reference options and switch file sha256": "96467004aba9e3363d7a2f1fbdf7378cd1f4db422d599d08c11669092e500581",
+            "reference temporary files filesystem": "tmpfs",
+            "work directory filesystem": "tmpfs",
+            "Debar binary sha256": "fe908a90c90718dfb3801af72427830efa42fa64c8d48ed83c1bbf048a335068",
+            "Debar compiled image sha256": "72ff67ffeefc633f5830eead36ca7fcdb31e8938b55b0042139c678724f2a11b",
+            "Debar limits": "its measure-scan defaults, which the reference is given as --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000",
+            "argument bytes allowed": "4194304",
+            "race threads": "4",
+            "positive control": "32 files, 6104336 bytes",
+            "clamd": "ClamAV 1.5.4/28165/Mon Oct 26 06:27:07 2026",
+            "clamd configuration": "Foreground yes MaxThreads 4 DisableCache yes Bytecode no HeuristicAlerts no ScanPE yes ScanELF no ScanSWF no ScanXMLDOCS no ScanHWP3 no ScanOneNote no ScanImage no ScanImageFuzzyHash no MaxEmbeddedPE 1 MaxFileSize 100M MaxScanSize 400M MaxFiles 10000 MaxRecursion 17 MaxScanTime 120000",
+            "loadavg at end": "3.34 3.11 2.80 1/266 114614"
+          },
+          "kinds": [
+            {
+              "kind": "text",
+              "holds": "plain-text documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 579,
+              "bytes": 136714813,
+              "smallest_bytes": 25,
+              "largest_bytes": 6266940
+            },
+            {
+              "kind": "html",
+              "holds": "web pages",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 2551,
+              "bytes": 134606187,
+              "smallest_bytes": 97,
+              "largest_bytes": 5618861
+            },
+            {
+              "kind": "pdf",
+              "holds": "PDF documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 247,
+              "bytes": 135291123,
+              "smallest_bytes": 2268,
+              "largest_bytes": 6243545
+            },
+            {
+              "kind": "ole2",
+              "holds": "Word, Excel and PowerPoint 97-2003 documents",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 299,
+              "bytes": 134239741,
+              "smallest_bytes": 9728,
+              "largest_bytes": 6586368
+            },
+            {
+              "kind": "gzip",
+              "holds": "gzip files as found on the web",
+              "source": "govdocs1 (licence `govdocs1`)",
+              "files": 285,
+              "bytes": 134734357,
+              "smallest_bytes": 1424,
+              "largest_bytes": 6304320
+            },
+            {
+              "kind": "ooxml",
+              "holds": "Word, Excel and PowerPoint 2007+ documents",
+              "source": "NapierOne (licence `napierone-ogl`)",
+              "files": 217,
+              "bytes": 134306773,
+              "smallest_bytes": 10308,
+              "largest_bytes": 6684375
+            },
+            {
+              "kind": "tar-gzip",
+              "holds": "upstream source tarballs, .orig.tar.gz",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 397,
+              "bytes": 134639571,
+              "smallest_bytes": 2618,
+              "largest_bytes": 5051212
+            },
+            {
+              "kind": "tar",
+              "holds": "upstream source tarballs, decompressed",
+              "source": "Debian 13 trixie (licence `debian-main`)",
+              "files": 178,
+              "bytes": 137692672,
+              "smallest_bytes": 8192,
+              "largest_bytes": 6481920
+            },
+            {
+              "kind": "system",
+              "holds": "regular files under /usr of buildpack-deps:trixie, linux/amd64, the same files on every architecture",
+              "source": "buildpack-deps:trixie (licence `debian-binaries`), built from source",
+              "files": 4108,
+              "bytes": 134267211,
+              "smallest_bytes": 7,
+              "largest_bytes": 4897700
+            }
+          ],
+          "detection_check": "8893 files scanned with every match on both sides, 0 with different detections; 24 of 32 positive-control files detected by both, 25 detection names in all.\nScanned as the race times them, stopping at the first detection, both scanners found the same 24 positive-control files detected.",
+          "single_thread": {
+            "threads": 1,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "reference",
+                "seconds": 5.607267
+              },
+              {
+                "round": 1,
+                "scanner": "debar",
+                "seconds": 0.001054
+              },
+              {
+                "round": 2,
+                "scanner": "reference",
+                "seconds": 5.744377
+              },
+              {
+                "round": 2,
+                "scanner": "debar",
+                "seconds": 0.000962
+              },
+              {
+                "round": 3,
+                "scanner": "reference",
+                "seconds": 5.77468
+              },
+              {
+                "round": 3,
+                "scanner": "debar",
+                "seconds": 0.000952
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 18.693532
+              },
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.10748
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 29.136014
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 134606187,
+                "seconds": 14.542217
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 136.078776
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 13.419747
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 52.546246
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.33393
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 78.012052
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 14.695509
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 153.902978
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 12.504413
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 293.628813
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 18.882868
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 96.65743
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 137692672,
+                "seconds": 14.674917
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 42.773265
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.210012
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.196941
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 18.828087
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 134606187,
+                "seconds": 14.612649
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 29.835624
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 13.629981
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 137.443681
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.258759
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 52.74185
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 14.923427
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 78.226847
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 12.276684
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 154.974837
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 19.188401
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 302.138378
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 137692672,
+                "seconds": 14.523118
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 97.499298
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.184275
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 42.209485
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 136714813,
+                "seconds": 18.884381
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.263885
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134606187,
+                "seconds": 31.338501
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 134606187,
+                "seconds": 14.638372
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 138.141479
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 135291123,
+                "seconds": 13.656494
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 52.416046
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "debar",
+                "copies": 5,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.320223
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 77.453132
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134734357,
+                "seconds": 14.839514
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 154.868178
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "debar",
+                "copies": 2,
+                "bytes_per_copy": 134306773,
+                "seconds": 12.518558
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 289.506203
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "debar",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 18.861111
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 96.432654
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "debar",
+                "copies": 3,
+                "bytes_per_copy": 137692672,
+                "seconds": 14.639048
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "reference",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 40.483943
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "debar",
+                "copies": 4,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.124534
+              }
+            ]
+          },
+          "threaded": {
+            "threads": 4,
+            "loads": [
+              {
+                "round": 1,
+                "scanner": "clamd",
+                "seconds": 0.004133
+              },
+              {
+                "round": 1,
+                "scanner": "debar_threaded",
+                "seconds": 0.000866
+              },
+              {
+                "round": 2,
+                "scanner": "clamd",
+                "seconds": 0.002625
+              },
+              {
+                "round": 2,
+                "scanner": "debar_threaded",
+                "seconds": 0.000897
+              },
+              {
+                "round": 3,
+                "scanner": "clamd",
+                "seconds": 0.002623
+              },
+              {
+                "round": 3,
+                "scanner": "debar_threaded",
+                "seconds": 0.000887
+              }
+            ],
+            "rounds": [
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 3,
+                "bytes_per_copy": 136714813,
+                "seconds": 13.082607
+              },
+              {
+                "round": 1,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 17,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.380235
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 16.484823
+              },
+              {
+                "round": 1,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.026262
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 45.964659
+              },
+              {
+                "round": 1,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.328552
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 16.340414
+              },
+              {
+                "round": 1,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 20,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.33396
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 51.76706
+              },
+              {
+                "round": 1,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 5,
+                "bytes_per_copy": 134734357,
+                "seconds": 10.754684
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 50.527675
+              },
+              {
+                "round": 1,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 7,
+                "bytes_per_copy": 134306773,
+                "seconds": 10.743539
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 100.253455
+              },
+              {
+                "round": 1,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 10.750129
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 31.675955
+              },
+              {
+                "round": 1,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.020331
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.488735
+              },
+              {
+                "round": 1,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 15,
+                "bytes_per_copy": 134267211,
+                "seconds": 10.470624
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 17,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.304875
+              },
+              {
+                "round": 2,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 3,
+                "bytes_per_copy": 136714813,
+                "seconds": 13.134841
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 134606187,
+                "seconds": 10.99196
+              },
+              {
+                "round": 2,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 16.283436
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.296869
+              },
+              {
+                "round": 2,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 45.517491
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 20,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.292654
+              },
+              {
+                "round": 2,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 15.922947
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 5,
+                "bytes_per_copy": 134734357,
+                "seconds": 10.777387
+              },
+              {
+                "round": 2,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 51.625053
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 7,
+                "bytes_per_copy": 134306773,
+                "seconds": 10.746462
+              },
+              {
+                "round": 2,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 51.336718
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 10.747024
+              },
+              {
+                "round": 2,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 101.396541
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.10191
+              },
+              {
+                "round": 2,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 32.122497
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 15,
+                "bytes_per_copy": 134267211,
+                "seconds": 10.505463
+              },
+              {
+                "round": 2,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.672955
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "clamd",
+                "copies": 3,
+                "bytes_per_copy": 136714813,
+                "seconds": 12.984107
+              },
+              {
+                "round": 3,
+                "kind": "text",
+                "scanner": "debar_threaded",
+                "copies": 17,
+                "bytes_per_copy": 136714813,
+                "seconds": 10.378522
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "clamd",
+                "copies": 2,
+                "bytes_per_copy": 134606187,
+                "seconds": 16.302719
+              },
+              {
+                "round": 3,
+                "kind": "html",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 134606187,
+                "seconds": 11.047337
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 135291123,
+                "seconds": 45.789193
+              },
+              {
+                "round": 3,
+                "kind": "pdf",
+                "scanner": "debar_threaded",
+                "copies": 6,
+                "bytes_per_copy": 135291123,
+                "seconds": 10.323269
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134239741,
+                "seconds": 16.170242
+              },
+              {
+                "round": 3,
+                "kind": "ole2",
+                "scanner": "debar_threaded",
+                "copies": 20,
+                "bytes_per_copy": 134239741,
+                "seconds": 10.346639
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134734357,
+                "seconds": 51.814259
+              },
+              {
+                "round": 3,
+                "kind": "gzip",
+                "scanner": "debar_threaded",
+                "copies": 5,
+                "bytes_per_copy": 134734357,
+                "seconds": 10.817051
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134306773,
+                "seconds": 50.883288
+              },
+              {
+                "round": 3,
+                "kind": "ooxml",
+                "scanner": "debar_threaded",
+                "copies": 7,
+                "bytes_per_copy": 134306773,
+                "seconds": 10.883047
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134639571,
+                "seconds": 101.330632
+              },
+              {
+                "round": 3,
+                "kind": "tar-gzip",
+                "scanner": "debar_threaded",
+                "copies": 2,
+                "bytes_per_copy": 134639571,
+                "seconds": 10.732099
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 137692672,
+                "seconds": 31.669811
+              },
+              {
+                "round": 3,
+                "kind": "tar",
+                "scanner": "debar_threaded",
+                "copies": 9,
+                "bytes_per_copy": 137692672,
+                "seconds": 11.060807
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "clamd",
+                "copies": 1,
+                "bytes_per_copy": 134267211,
+                "seconds": 11.605999
+              },
+              {
+                "round": 3,
+                "kind": "system",
+                "scanner": "debar_threaded",
+                "copies": 15,
+                "bytes_per_copy": 134267211,
+                "seconds": 10.474329
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
