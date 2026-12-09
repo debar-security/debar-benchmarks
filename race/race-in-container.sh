@@ -26,7 +26,7 @@ same_limits_as_debar=(
     --max-filesize=100M --max-scansize=400M --max-files=10000 --max-recursion=17 --max-scantime=120000
 )
 reference_options=(
-    --disable-cache --bytecode=no --heuristic-alerts=no
+    --disable-cache --bytecode=yes --bytecode-unsigned=yes --heuristic-alerts=no
     --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no
     --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1
     "${same_limits_as_debar[@]}"
@@ -45,7 +45,32 @@ prepare() {
     cp -R /positive-control/. "$positive_control"
     /debar/debar-compiler --databases "$databases" --image "$debar_image" \
         --account "$work/debar-account.json" > /dev/null
+    give_the_reference_only_the_programs_debar_runs
     find "$debar_image" "$corpus" "$positive_control" "$reference_databases" -type f -exec cat {} + > /dev/null
+}
+
+runnable_programs="$work/runnable-programs.txt"
+
+give_the_reference_only_the_programs_debar_runs() {
+    local unpacked="$work/bytecode-unpacked"
+    tr -d ' \n' < "$work/debar-account.json" \
+        | grep -oE '"identifier":"[^"]+","state":"runnable"' \
+        | sed 's/^"identifier":"\([^"]*\)".*/\1/' | sort -u > "$runnable_programs"
+    if [ ! -s "$runnable_programs" ]; then
+        echo "Debar's account marks no signature program runnable" >&2
+        exit 1
+    fi
+    mkdir -p "$unpacked"
+    (cd "$unpacked" && sigtool --unpack "$databases/bytecode.cvd" > /dev/null)
+    rm -f "$reference_databases/bytecode.cvd" "$reference_databases"/bytecode-*.cvd.sign
+    local program
+    while read -r program; do
+        if [ ! -f "$unpacked/$program" ]; then
+            echo "bytecode.cvd holds no $program, which Debar's account marks runnable" >&2
+            exit 1
+        fi
+        cp "$unpacked/$program" "$reference_databases/"
+    done < "$runnable_programs"
 }
 
 lscpu_field() {
@@ -82,6 +107,7 @@ describe() {
     describe_databases
     echo "reference options: ${reference_options[*]}"
     echo "reference switch file: $(tr '\n' ' ' < "$switch_file")"
+    echo "reference signature programs: the $(wc -l < "$runnable_programs") Debar runs, $(sha256sum < "$runnable_programs" | cut -d' ' -f1)"
     echo "reference options and switch file sha256: $({ printf '%s\n' "${reference_options[@]}"; cat "$switch_file"; } | sha256sum | cut -d' ' -f1)"
     echo "reference temporary files filesystem: $(findmnt -n -o FSTYPE -T "$reference_temporary_files")"
     echo "work directory filesystem: $(findmnt -n -o FSTYPE -T "$work")"
@@ -112,7 +138,7 @@ bytes_in() { find "$1" -type f -printf '%s\n' | awk '{ total += $1 } END { print
 seconds_between() { awk -v started="$1" -v finished="$2" 'BEGIN { printf "%.6f", finished - started }'; }
 
 reference_detections() {
-    clamscan "${reference_options[@]}" --allmatch -r -d "$reference_databases" "$@" \
+    clamscan "${reference_options[@]/#--bytecode=yes/--bytecode=no}" --allmatch -r -d "$reference_databases" "$@" \
         > "$scanner_output" 2>&1 || {
         local status=$?
         if [ "$status" -gt 1 ]; then
@@ -282,7 +308,8 @@ DatabaseDirectory $reference_databases
 TemporaryDirectory $reference_temporary_files
 MaxThreads $threads
 DisableCache yes
-Bytecode no
+Bytecode yes
+BytecodeUnsigned yes
 HeuristicAlerts no
 ScanPE yes
 ScanELF no
