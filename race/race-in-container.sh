@@ -138,7 +138,7 @@ bytes_in() { find "$1" -type f -printf '%s\n' | awk '{ total += $1 } END { print
 seconds_between() { awk -v started="$1" -v finished="$2" 'BEGIN { printf "%.6f", finished - started }'; }
 
 reference_detections() {
-    clamscan "${reference_options[@]/#--bytecode=yes/--bytecode=no}" --allmatch -r -d "$reference_databases" "$@" \
+    clamscan "${reference_options[@]}" --allmatch -r -d "$reference_databases" "$@" \
         > "$scanner_output" 2>&1 || {
         local status=$?
         if [ "$status" -gt 1 ]; then
