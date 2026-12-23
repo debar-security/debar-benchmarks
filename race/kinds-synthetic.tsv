@@ -9,3 +9,9 @@ bzip2	bzip2 files of tar archives, one decoding past the 16 MiB a scan holds	syn
 pe	Windows programs: a 512-byte PE32 header and up to three sections of random bytes	synthetic, written by Debar's acceptance crate	1
 xz	xz files of tar archives, LZMA2 compressed	synthetic, written by Debar's acceptance crate	1
 7z	7z archives holding one tar archive, LZMA and LZMA2 compressed	synthetic, written by Debar's acceptance crate	1
+png	PNG pictures: pages of text and shaded scenes, 64 by 64 to 1632 by 1056	synthetic, written by Debar's acceptance crate	2
+jpeg	baseline colour JPEG pictures, chroma halved and whole, 64 by 64 to 1632 by 1056	synthetic, written by Debar's acceptance crate	2
+zip	ZIP archives of text, random bytes, web pages and Windows programs, deflated	synthetic, written by Debar's acceptance crate	2
+rar	RAR 4 and RAR 5 archives of the same members, compressed	synthetic, written by Debar's acceptance crate	2
+ooxml	OOXML word-processing documents	synthetic, written by Debar's acceptance crate	2
+ole2-office	OLE2 word-processing documents with a macro	synthetic, written by Debar's acceptance crate	2

@@ -28,7 +28,7 @@ same_limits_as_debar=(
 reference_options=(
     --disable-cache --bytecode=yes --bytecode-unsigned=yes --heuristic-alerts=no
     --scan-elf=no --scan-swf=no --scan-xmldocs=no --scan-hwp3=no --scan-onenote=no
-    --scan-image=no --scan-image-fuzzy-hash=no --max-embeddedpe=1
+    --max-embeddedpe=1
     "${same_limits_as_debar[@]}"
     --tempdir="$reference_temporary_files"
 )
@@ -317,8 +317,8 @@ ScanSWF no
 ScanXMLDOCS no
 ScanHWP3 no
 ScanOneNote no
-ScanImage no
-ScanImageFuzzyHash no
+ScanImage yes
+ScanImageFuzzyHash yes
 MaxEmbeddedPE 1
 MaxFileSize 100M
 MaxScanSize 400M
